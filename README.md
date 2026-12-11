@@ -125,6 +125,9 @@ and numba-compiled code. Fortran also has no warm-up cost, while the first call 
 numba-accelerated qis function in a Python session compiles it (up to 8 s for the EWM covariance
 tensor).
 
+[CPP_VS_FORTRAN.md](CPP_VS_FORTRAN.md) discusses how a C++ translation would compare in
+effort and speed.
+
 ## Modules (Python source → Fortran module)
 
 | Python | Fortran |
