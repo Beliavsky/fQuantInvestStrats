@@ -1,5 +1,6 @@
-"""Fortran vs Python (qis) speed comparison: join data/bench/python_times.csv (python/bench_qis.py)
-and data/bench/fortran_times.csv (bench/bench.f90) into BENCHMARKS.md.
+"""Fortran vs Python (qis) speed comparison: join data/bench/python_times.csv (python/bench_qis.py),
+data/bench/qis_fast_times.csv (python/bench_qis.py --impl qis_fast: Python calling the Fortran
+translation) and data/bench/fortran_times.csv (bench/bench.f90) into BENCHMARKS.md.
 
 usage:
   python python/bench_report.py --run [--sets S,M,L] [--min-sec 1.0] [--opt "-O3 -march=native"]
@@ -56,37 +57,50 @@ def main():
         subprocess.run([py, os.path.join(here, 'build.py'), '--builddir', 'build_bench', '--opt', a.opt,
                         '--only', 'bench'], check=True, cwd=root)
         subprocess.run([os.path.join(root, 'build_bench', 'bench.exe'), a.sets, a.min_sec], check=True, cwd=root)
+        subprocess.run([py, os.path.join(here, 'build.py'), '--builddir', 'build_lib', f'--opt={a.opt}',
+                        '--shared'], check=True, cwd=root)
+        subprocess.run([py, os.path.join(here, 'bench_qis.py'), '--sets', a.sets, '--min-sec', a.min_sec,
+                        '--impl', 'qis_fast'], check=True, cwd=root, env=env)
 
     pyt, fot = read_times('python_times.csv'), read_times('fortran_times.csv')
+    has_fast = os.path.exists(os.path.join(bdir, 'qis_fast_times.csv'))
+    qft = read_times('qis_fast_times.csv') if has_fast else {}
     fenv = read_text('fortran_env.txt').splitlines()
     lines = ['# Fortran vs Python speed comparison', '',
-             'Median wall time of one call, measured by `python python/bench_report.py --run` '
-             '(Python: `python/bench_qis.py`, Fortran: `bench/bench.f90`). Both sides read the same '
-             'prices and bootstrap indices and time the computation only (no file I/O). '
-             'Each case is called once to warm up (numba compilation, caches), then repeatedly '
+             'Median wall time of one call, measured by `python python/bench_report.py --run`: '
+             '**Python** is qis (`python/bench_qis.py`), **qis_fast** is Python calling the Fortran '
+             'translation through its C interface (`pyqis/qis_fast`, same calls and pandas inputs and '
+             'outputs), **Fortran** is the Fortran code called from Fortran (`bench/bench.f90`). '
+             'All read the same prices and bootstrap indices and time the computation only (no file '
+             'I/O). Each case is called once to warm up (numba compilation, caches), then repeatedly '
              '(at least 3 calls and 1 s); the median is reported. "Python 1st call" is the '
              'warm-up call, which includes numba compilation for the numba-accelerated '
-             'functions. "Check" compares checksums of the two results '
+             'functions. "Check" compares checksums of the results with those of qis '
              '(relative difference below 1e-8).', '',
              'Data sets: **S** = `data/prices.csv` (2608 business days x 5 ETFs, with missing values); '
              '**M** = 5000 x 25 and **L** = 10000 x 100 synthetic random-walk prices. The (t, n, n) '
              'EWM covariance tensor is skipped for L (8 GB).', '',
-             f'- CPU: {cpu_name()}, single thread on both sides',
+             f'- CPU: {cpu_name()}, single thread everywhere',
              f'- Python: {read_text("python_env.txt")}',
              f'- Fortran: {fenv[0] if fenv else "?"}, flags `{a.opt}`', '',
-             '| set | t x n | function | Python ms | Fortran ms | speedup | Python 1st call ms | check |',
-             '|---|---|---|---:|---:|---:|---:|:---:|']
+             '| set | t x n | function | Python ms | qis_fast ms | Fortran ms | qis_fast speedup | '
+             'Fortran speedup | Python 1st call ms | check |',
+             '|---|---|---|---:|---:|---:|---:|---:|---:|:---:|']
     missing = []
     for key, p in pyt.items():
         f = fot.get(key)
+        q = qft.get(key)
         if f is None:
             missing.append(key)
             continue
         pm, fm = float(p['median_ms']), float(f['median_ms'])
-        pc, fc = float(p['checksum']), float(f['checksum'])
-        ok = abs(pc - fc) <= 1e-8 * max(1.0, abs(pc))
-        lines.append(f"| {key[0]} | {p['t']} x {p['n']} | `{key[1]}` | {fmt_ms(pm)} | {fmt_ms(fm)} | "
-                     f"{pm / fm:.1f}x | {fmt_ms(float(p['first_ms']))} | {'ok' if ok else 'DIFF'} |")
+        pc = float(p['checksum'])
+        oks = [abs(pc - float(r['checksum'])) <= 1e-8 * max(1.0, abs(pc)) for r in (f, q) if r is not None]
+        qcol, qsp = ('-', '-') if q is None else (fmt_ms(float(q['median_ms'])),
+                                                   f"{pm / float(q['median_ms']):.1f}x")
+        lines.append(f"| {key[0]} | {p['t']} x {p['n']} | `{key[1]}` | {fmt_ms(pm)} | {qcol} | {fmt_ms(fm)} | "
+                     f"{qsp} | {pm / fm:.1f}x | {fmt_ms(float(p['first_ms']))} | "
+                     f"{'ok' if all(oks) else 'DIFF'} |")
     lines += ['', 'Notes:', '',
               '- `compute_ewm`, `compute_ewm_vol`, `compute_ewm_covar_tensor` and '
               '`bootstrap_price_data` call numba-compiled kernels in qis, so their Python times are '
@@ -95,6 +109,9 @@ def main():
               'kernel (seconds, see "Python 1st call"), unless numba\'s on-disk cache already holds it.',
               '- Startup is not included: importing qis (pandas, scipy, matplotlib, numba) takes about '
               'a second or more, a Fortran executable starts in milliseconds.',
+              '- qis_fast pays for the pandas / numpy conversions at the boundary (arrays copied to '
+              'column-major order, result frames built), which is the gap between its column and the '
+              'Fortran column; it has no numba warm-up.',
               '- The numbers depend on the machine; rerun the benchmark to reproduce them.', '']
     if missing:
         lines.append('Missing in the Fortran timings: ' + ', '.join(f'{k[0]} {k[1]}' for k in missing))

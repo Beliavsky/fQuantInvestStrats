@@ -11,3 +11,7 @@ factsheets_out/
 /*.pdf
 data/bench/prices_*.csv
 data/bench/boot_idx_*.txt
+pyqis/qis_fast/*.dll
+pyqis/qis_fast/*.so
+pyqis/*.egg-info/
+.pytest_cache/

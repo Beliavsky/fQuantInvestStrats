@@ -131,6 +131,21 @@ effort and speed.
 [REUSABLE_CODE.md](REUSABLE_CODE.md) lists the modules that could serve other Fortran projects
 (compression codecs, Parquet/Feather/xlsx/PDF writers, pandas-style dates, inference).
 
+## Calling from Python
+
+[pyqis/](pyqis/README.md) holds `qis_fast`, a Python package that calls this Fortran code
+through a C interface (`capi/`) with `ctypes`. Its functions (`to_returns`, `compute_ewm`,
+`compute_ewm_vol`, `compute_ewm_covar_tensor`, `compute_ra_perf_table`,
+`backtest_model_portfolio`, `estimate_rolling_ewma_covar`, `bootstrap_price_data`) take the
+arguments of their qis namesakes and return the same pandas / numpy objects, so they can replace
+qis calls in existing code; uncovered argument combinations fall back to qis. Fortran errors
+raise a Python exception instead of stopping the process.
+
+```
+python python/build.py --builddir build_lib --shared   # builds qis_fast.dll into pyqis/qis_fast/
+python -m pytest pyqis/tests -q                         # 50 comparisons with qis
+```
+
 ## Modules (Python source → Fortran module)
 
 | Python | Fortran |

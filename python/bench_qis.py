@@ -13,7 +13,10 @@ reported separately as first_ms. Timed calls repeat until at least MIN_REPS call
 seconds (at most MAX_REPS calls); the median is reported. A checksum of each result lets the
 report confirm that both sides computed the same thing.
 
-usage: python python/bench_qis.py [--sets S,M,L] [--min-sec 1.0]
+With --impl qis_fast the same cases call the qis_fast package (pyqis/: the Fortran translation
+through its C interface) instead of qis, and the timings go to data/bench/qis_fast_times.csv.
+
+usage: python python/bench_qis.py [--sets S,M,L] [--min-sec 1.0] [--impl qis|qis_fast]
 """
 import argparse, os, platform, statistics, sys, time, warnings
 import numpy as np, pandas as pd
@@ -85,28 +88,44 @@ def nsum(a):
     return float(np.nansum(np.asarray(a, dtype=float)))
 
 
-def cases(prices, idx):
-    """(name, function, checksum) for one data set"""
+def implementation(name):
+    """the functions timed, from qis or from qis_fast (same signatures)"""
+    if name == 'qis':
+        return dict(to_returns=ret.to_returns, compute_ewm=ewm.compute_ewm, compute_ewm_vol=ewm.compute_ewm_vol,
+                    compute_ewm_covar_tensor=ewm.compute_ewm_covar_tensor,
+                    compute_ra_perf_table=ps.compute_ra_perf_table,
+                    backtest_model_portfolio=backtest_model_portfolio,
+                    estimate_rolling_ewma_covar=estimate_rolling_ewma_covar,
+                    bootstrap_price_data=bn.bootstrap_price_data)
+    sys.path.insert(0, os.path.join(root, 'pyqis'))
+    import qis_fast
+    if not qis_fast.available():
+        sys.exit('qis_fast library not available: ' + str(qis_fast.load_error()))
+    return {k: getattr(qis_fast, k) for k in implementation('qis')}
+
+
+def cases(prices, idx, f):
+    """(name, function, checksum) for one data set, with the functions f of one implementation"""
     r = ret.to_returns(prices)          # inputs of the EWM cases (not timed)
     ra = r.to_numpy()
     n = prices.shape[1]
     w = np.full(n, 1.0 / n)
     out = [
-        ('to_returns', lambda: ret.to_returns(prices), nsum),
-        ('compute_ewm span=30', lambda: ewm.compute_ewm(r, span=30), nsum),
-        ('compute_ewm_vol', lambda: ewm.compute_ewm_vol(r), nsum),
+        ('to_returns', lambda: f['to_returns'](prices), nsum),
+        ('compute_ewm span=30', lambda: f['compute_ewm'](r, span=30), nsum),
+        ('compute_ewm_vol', lambda: f['compute_ewm_vol'](r), nsum),
     ]
     if n <= TENSOR_MAX_N:
-        out.append(('compute_ewm_covar_tensor', lambda: ewm.compute_ewm_covar_tensor(ra, span=30), nsum))
+        out.append(('compute_ewm_covar_tensor', lambda: f['compute_ewm_covar_tensor'](ra, span=30), nsum))
     out += [
-        ('compute_ra_perf_table', lambda: ps.compute_ra_perf_table(prices),
+        ('compute_ra_perf_table', lambda: f['compute_ra_perf_table'](prices),
          lambda t: nsum(t[PERF_COLS].to_numpy(dtype=float))),
-        ('backtest_model_portfolio QE', lambda: backtest_model_portfolio(prices=prices, weights=w,
-                                                                         rebalancing_freq='QE'),
+        ('backtest_model_portfolio QE', lambda: f['backtest_model_portfolio'](prices=prices, weights=w,
+                                                                              rebalancing_freq='QE'),
          lambda p: nsum(p.nav)),
-        ('estimate_rolling_ewma_covar ME', lambda: estimate_rolling_ewma_covar(prices, rebalancing_freq='ME'),
+        ('estimate_rolling_ewma_covar ME', lambda: f['estimate_rolling_ewma_covar'](prices, rebalancing_freq='ME'),
          lambda d: sum(nsum(v) for v in d.values())),
-        (f'bootstrap_price_data {N_BOOT} paths', lambda: bn.bootstrap_price_data(prices, bootstrapped_indices=idx),
+        (f'bootstrap_price_data {N_BOOT} paths', lambda: f['bootstrap_price_data'](prices, bootstrapped_indices=idx),
          lambda lst: sum(nsum(v) for v in lst)),
     ]
     return out
@@ -131,25 +150,30 @@ def main():
     ap.add_argument('--min-sec', type=float, default=1.0)
     ap.add_argument('--min-reps', type=int, default=3)
     ap.add_argument('--max-reps', type=int, default=200)
+    ap.add_argument('--impl', default='qis', choices=['qis', 'qis_fast'])
     a = ap.parse_args()
     make_data()
+    f = implementation(a.impl)
     rows = []
     for key in a.sets.split(','):
         prices = load_prices(key)
         idx = load_indices(key)
         print(f'--- set {key}: {prices.shape[0]} x {prices.shape[1]}')
-        for name, fn, chk in cases(prices, idx):
+        for name, fn, chk in cases(prices, idx, f):
             first, med, nrep, res = time_case(fn, a.min_reps, a.min_sec, a.max_reps)
             c = chk(res)
             print(f'{name:36s} {1e3 * med:12.3f} ms  (first {1e3 * first:10.3f} ms, {nrep} reps)  checksum {c:.12g}')
             rows.append((key, prices.shape[0], prices.shape[1], name, 1e3 * med, 1e3 * first, nrep, c))
-    with open(os.path.join(bdir, 'python_times.csv'), 'w') as f:
-        f.write('set,t,n,case,median_ms,first_ms,reps,checksum\n')
+    out_name = 'python_times.csv' if a.impl == 'qis' else 'qis_fast_times.csv'
+    with open(os.path.join(bdir, out_name), 'w') as fh:
+        fh.write('set,t,n,case,median_ms,first_ms,reps,checksum\n')
         for r in rows:
-            f.write(f'{r[0]},{r[1]},{r[2]},{r[3]},{r[4]:.6g},{r[5]:.6g},{r[6]},{r[7]:.17g}\n')
+            fh.write(f'{r[0]},{r[1]},{r[2]},{r[3]},{r[4]:.6g},{r[5]:.6g},{r[6]},{r[7]:.17g}\n')
+    if a.impl != 'qis':
+        return
     import numba
-    with open(os.path.join(bdir, 'python_env.txt'), 'w') as f:
-        f.write(f'Python {platform.python_version()}, numpy {np.__version__}, pandas {pd.__version__}, '
+    with open(os.path.join(bdir, 'python_env.txt'), 'w') as fh:
+        fh.write(f'Python {platform.python_version()}, numpy {np.__version__}, pandas {pd.__version__}, '
                 f'numba {numba.__version__}\n')
 
 

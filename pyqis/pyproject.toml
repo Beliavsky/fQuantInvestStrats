@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qis_fast"
+version = "0.1.0"
+description = "Selected qis (QuantInvestStrats) functions computed by its Fortran translation"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+# qis provides the fallbacks, the PortfolioData result type and the seeded bootstrap draws
+qis = ["qis"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["qis_fast"]
+
+[tool.setuptools.package-data]
+# the shared library built by `python python/build.py --shared` (copied into qis_fast/)
+qis_fast = ["*.dll", "*.so", "*.dylib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::RuntimeWarning", "ignore::DeprecationWarning"]
