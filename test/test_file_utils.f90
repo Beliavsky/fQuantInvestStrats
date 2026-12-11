@@ -34,6 +34,21 @@ close (iu)
 call check_true('setting rel', get_setting('RESOURCE_PATH', 'fu_settings.yaml') == 'res')
 call check_true('setting abs', get_output_path(settings_path='fu_settings.yaml') == 'c:/tmp/out')
 call check_true('setting other', get_setting('OTHER', 'fu_settings.yaml') == '5')
-call execute_command_line('rm -f fu_tmp_x.csv fu_upd.csv fu_dict_aa.csv fu_dict_bb.csv fu_settings.yaml')
+! remove the scratch files portably (no shell command, which differs between cmd and sh)
+call delete_file('fu_tmp_x.csv')
+call delete_file('fu_upd.csv')
+call delete_file('fu_dict_aa.csv')
+call delete_file('fu_dict_bb.csv')
+call delete_file('fu_settings.yaml')
 call report('test_file_utils')
+
+contains
+
+subroutine delete_file(path)
+character(len=*), intent(in) :: path
+integer :: u, ios
+open (newunit=u, file=path, status='old', iostat=ios)
+if (ios == 0) close (u, status='delete')
+end subroutine delete_file
+
 end program test_file_utils

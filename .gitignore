@@ -9,3 +9,5 @@ storage_out/
 factsheets_out/
 /*.html
 /*.pdf
+data/bench/prices_*.csv
+data/bench/boot_idx_*.txt

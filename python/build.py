@@ -1,8 +1,11 @@
 """Build the Fortran library and test programs with gfortran, ordering modules by their
 `use` dependencies. Usage:
     python python/build.py [--builddir build] [--run] [--only test_name ...] [--debug]
+                           [--opt "-O3 -march=native"]
 Every src/*.f90 is compiled; each test/test_*.f90 (and example/*.f90) program is linked
-against all objects. With --run the selected tests are executed from the project root."""
+against all objects. With --run the selected tests are executed from the project root.
+bench/*.f90 programs are built only when named with --only (python/bench_report.py).
+--opt replaces the default optimisation flag -O2."""
 import argparse, glob, os, re, subprocess, sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -12,10 +15,11 @@ ap.add_argument('--run', action='store_true')
 ap.add_argument('--debug', action='store_true')
 ap.add_argument('--only', nargs='*', default=None)
 ap.add_argument('--fc', default='gfortran')
+ap.add_argument('--opt', default='-O2')
 args = ap.parse_args()
 bdir = os.path.join(root, args.builddir)
 os.makedirs(bdir, exist_ok=True)
-flags = ['-O2', '-Wall', '-Wno-maybe-uninitialized', '-Wno-uninitialized', '-Wno-unused-dummy-argument',
+flags = [*args.opt.split(), '-Wall', '-Wno-maybe-uninitialized', '-Wno-uninitialized', '-Wno-unused-dummy-argument',
          '-Wno-conversion', '-Wno-compare-reals', '-fimplicit-none', '-ffree-line-length-none']
 if args.debug:
     flags = ['-O0', '-g', '-fcheck=all', '-fbacktrace', '-Wall', '-Wno-maybe-uninitialized',
@@ -44,6 +48,7 @@ def visit(s, stack=()):
 progs = sorted(glob.glob(os.path.join(root, 'test', 'test_*.f90'))) + sorted(glob.glob(os.path.join(root, 'example', '*.f90')))
 progs = [p for p in progs if os.path.basename(p) != 'test_utils.f90']
 if args.only is not None:
+    progs += sorted(glob.glob(os.path.join(root, 'bench', '*.f90')))
     progs = [p for p in progs if os.path.splitext(os.path.basename(p))[0] in args.only]
     # compile only the sources the selected programs need (lets work in progress elsewhere coexist)
     for p in progs:
