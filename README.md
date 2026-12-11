@@ -128,6 +128,9 @@ tensor).
 [CPP_VS_FORTRAN.md](CPP_VS_FORTRAN.md) discusses how a C++ translation would compare in
 effort and speed.
 
+[REUSABLE_CODE.md](REUSABLE_CODE.md) lists the modules that could serve other Fortran projects
+(compression codecs, Parquet/Feather/xlsx/PDF writers, pandas-style dates, inference).
+
 ## Modules (Python source → Fortran module)
 
 | Python | Fortran |
