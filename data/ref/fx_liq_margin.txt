@@ -1,0 +1,14 @@
+8 25
+cash_interest local_settlement equity_trades cash_flow funding initial_margin collateralised_vm received_vm settled_vm gross_settlement vm_offset deferred_change eligible_capacity pending_ledger_cash segregated_receipts pledged_credit restricted_cash unused_credit net_settlement cash_margin_transfer closing_free_cash opening_free_cash outstanding_settled_vm shortfall ledger_forward_mark
+1738540800000000000 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50000 50000 0 0 NaN
+1738627199999999999 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50000 50000 0 0 0
+1738663200000000000 USD Treasury 0 0 0 0 0 2500 0 0 0 0 0 0 0 0 0 0 2500 0 0 2500 47500 50000 0 0 NaN
+1738713599999999999 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2500 0 0 0 47500 47500 0 0 0
+1738799999999999999 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2500 0 0 0 47500 47500 0 0 0
+1738886399999999999 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2500 0 0 0 47500 47500 0 0 0
+1738944000000000000 USD Treasury 0 0 0 0 0 -2500 0 0 0 0 0 0 0 0 0 0 0 0 0 -2500 50000 47500 0 0 NaN
+1738972799999999999 USD Treasury 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 50000 50000 0 0 0
+1
+USD Treasury 47500 0 -9223372036854775807
+1
+USD 47500 0 -9223372036854775807

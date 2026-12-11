@@ -1,0 +1,1693 @@
+TABLE multi_asset 1 table 5 11
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R SPY|5.37%|15.68%|0.35|-36%|-0.67|0.00%|0.00%|1.00|100%|1.00
+R TLT|0.85%|12.04%|0.09|-31%|-0.13|22.31%|3.21%|-0.21|8%|0.38
+R GLD|1.32%|15.68%|0.10|-34%|0.10|20.06%|1.56%|0.18|3%|0.75
+R HYG|1.92%|7.94%|0.24|-17%|0.21|12.73%|-0.22%|0.30|35%|0.91
+R EEM|8.50%|22.29%|0.40|-41%|0.07|15.28%|4.01%|1.03|53%|0.44
+TABLE multi_asset 2 heatmap 5 12
+TITLE 
+H |2015|2016|2017|2018|2019|2020|2021|2022|2023|2024|Total
+R SPY|8%|-1%|-12%|-2%|-5%|11%|57%|-12%|21%|3%|69%
+R TLT|-16%|11%|-3%|-7%|3%|34%|1%|26%|-2%|-25%|9%
+R GLD|1%|23%|-9%|-9%|1%|-6%|57%|-8%|-22%|3%|14%
+R HYG|-6%|3%|-5%|1%|1%|-0%|31%|-4%|2%|-2%|21%
+R EEM|||-8%|-7%|1%|24%|85%|-22%|16%|8%|106%
+TABLE multi_asset 3 heatmap 5 6
+TITLE Correlation of W-WED-freq returns: 02Jan2015 - 31Dec2024
+H |SPY|TLT|GLD|HYG|EEM
+R SPY|100%|-28%|19%|59%|73%
+R TLT|-28%|100%|17%|-7%|-19%
+R GLD|19%|17%|100%|18%|27%
+R HYG|59%|-7%|18%|100%|49%
+R EEM|73%|-19%|27%|49%|100%
+TABLE multi_asset 4 heatmap 5 6
+TITLE Correlation of W-WED-freq returns: 01Jan2024 - 31Dec2024
+H |SPY|TLT|GLD|HYG|EEM
+R SPY|100%|-24%|5%|27%|75%
+R TLT|-24%|100%|17%|13%|-29%
+R GLD|5%|17%|100%|-4%|14%
+R HYG|27%|13%|-4%|100%|27%
+R EEM|75%|-29%|14%|27%|100%
+TABLE strategy 1 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R Portfolio|3.9%|8.3%|0.49|-21%|0.12|11.2%|1.8%|0.39|53%|0.32
+R SPY|5.4%|15.7%|0.35|-36%|-0.67|0.0%|0.0%|1.00|100%|1.00
+TABLE strategy 2 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 31Dec2020 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R Portfolio|8.0%|8.8%|0.93|-11%|0.10|10.9%|2.2%|0.41|52%|0.47
+R SPY|14.5%|15.4%|0.93|-23%|-0.55|0.0%|0.0%|1.00|100%|1.00
+TABLE strategy 3 heatmap 10 14
+TITLE Monthly Returns
+H |Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|YTD
+R 2024|-0.09|0.39|0.32|0.10|-0.03|-0.12|-0.04|0.35|-0.61|-0.11|-0.37|-0.33|-0.11
+R 2023|-0.35|-0.13|-0.40|0.12|0.17|0.21|-0.22|0.09|-0.08|0.69|0.36|-0.05|0.08
+R 2022|-0.60|0.17|-0.42|0.06|0.01|-0.29|0.36|-0.28|0.22|0.63|0.41|-0.27|-0.01
+R 2021|0.26|0.65|0.27|0.89|0.26|-0.06|0.22|0.13|0.27|0.00|0.71|0.72|1.00
+R 2020|0.64|0.31|-0.09|-0.47|-0.00|-0.07|-0.04|0.25|-0.15|0.01|0.55|1.00|0.40
+R 2019|-0.08|-0.61|0.11|0.46|0.02|-0.07|0.15|0.11|0.11|-0.15|-0.07|0.11|0.01
+R 2018|-0.03|-0.15|-0.10|-0.30|-0.18|0.03|0.38|0.19|-0.28|-0.06|0.74|-0.80|-0.12
+R 2017|-0.03|-0.03|0.19|-0.80|-0.17|0.31|-0.43|0.01|0.08|0.54|-0.31|-0.24|-0.18
+R 2016|0.29|-0.24|-0.00|-0.35|0.04|0.45|0.32|0.29|0.00|0.49|-0.02|-0.13|0.23
+R 2015|0.00|0.00|0.00|0.29|-0.41|0.26|-0.17|-0.03|-0.21|0.30|-0.13|-0.32|-0.09
+TABLE strategy 4 heatmap 2 12
+TITLE YE-returns
+H |2015|2016|2017|2018|2019|2020|2021|2022|2023|2024|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|47%
+R SPY|8%|-1%|-12%|-2%|-5%|11%|57%|-12%|21%|3%|69%
+TABLE multi_asset_rates 1 table 5 14
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R SPY|69%|5.37%|15.68%|0.35|0.21|-35%|-2.24|0.28|0.00%|0.00%|1.00|100%|1.00
+R TLT|9%|0.85%|12.04%|0.09|-0.08|-30%|-2.52|-0.10|22.31%|0.75%|-0.21|8%|0.84
+R GLD|14%|1.32%|15.68%|0.10|-0.03|-34%|-2.18|0.00|20.06%|-0.09%|0.19|3%|0.98
+R HYG|21%|1.92%|7.94%|0.24|-0.02|-16%|-2.06|0.22|12.73%|-1.65%|0.30|35%|0.42
+R EEM|106%|8.50%|22.29%|0.40|0.30|-39%|-1.76|0.06|15.28%|4.06%|1.03|53%|0.43
+TABLE multi_asset_rates 2 heatmap 5 12
+TITLE 
+H |Dec-15|Dec-16|Dec-17|Dec-18|Dec-19|Dec-20|Dec-21|Dec-22|Dec-23|Dec-24|Total
+R SPY|8%|-1%|-12%|-2%|-5%|11%|57%|-12%|21%|3%|69%
+R TLT|-16%|11%|-3%|-7%|3%|34%|1%|26%|-2%|-25%|9%
+R GLD|1%|23%|-9%|-9%|1%|-6%|57%|-8%|-22%|3%|14%
+R HYG|-6%|3%|-5%|1%|1%|-0%|31%|-4%|2%|-2%|21%
+R EEM|||-8%|-7%|1%|24%|85%|-22%|16%|8%|106%
+TABLE multi_asset_rates 3 heatmap 5 6
+TITLE Correlation of W-WED-freq returns: 02Jan2015 - 31Dec2024
+H |SPY|TLT|GLD|HYG|EEM
+R SPY|100%|-28%|19%|59%|73%
+R TLT|-28%|100%|17%|-7%|-19%
+R GLD|19%|17%|100%|18%|27%
+R HYG|59%|-7%|18%|100%|49%
+R EEM|73%|-19%|27%|49%|100%
+TABLE multi_asset_rates 4 heatmap 5 6
+TITLE Correlation of W-WED-freq returns: 01Jan2024 - 31Dec2024
+H |SPY|TLT|GLD|HYG|EEM
+R SPY|100%|-24%|5%|27%|75%
+R TLT|-24%|100%|17%|13%|-29%
+R GLD|5%|17%|100%|-4%|14%
+R HYG|27%|13%|-4%|100%|27%
+R EEM|75%|-29%|14%|27%|100%
+TABLE multi_asset_rates.legend 1 legend 5 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R SPY: P.a.=5.37%, Vol=15.68%, Sharpe(rf=0)=0.35, ExSharpe=0.21
+R TLT: P.a.=0.85%, Vol=12.04%, Sharpe(rf=0)=0.09, ExSharpe=-0.08
+R GLD: P.a.=1.32%, Vol=15.68%, Sharpe(rf=0)=0.10, ExSharpe=-0.03
+R HYG: P.a.=1.92%, Vol=7.94%, Sharpe(rf=0)=0.24, ExSharpe=-0.02
+R EEM: P.a.=8.50%, Vol=22.29%, Sharpe(rf=0)=0.40, ExSharpe=0.30
+TABLE multi_asset_rates.legend 2 legend 5 1
+TITLE Running Drawdowns (B-freq)
+H label
+R SPY, max dd=-36%, last=-20%
+R TLT, max dd=-31%, last=-29%
+R GLD, max dd=-34%, last=-27%
+R HYG, max dd=-17%, last=-4%
+R EEM, max dd=-41%, last=-29%
+TABLE multi_asset_rates.legend 3 legend 5 1
+TITLE Rolling time under water (B-freq)
+H label
+R SPY, max=1,896, last=118
+R TLT, max=1,857, last=651
+R GLD, max=1,568, last=1,028
+R HYG, max=2,177, last=1,085
+R EEM, max=1,505, last=117
+TABLE multi_asset_rates.legend 4 legend 5 1
+TITLE Rolling Sharpe with W-WED-freq and roll_period=156
+H label
+R SPY: first=-0.13, avg=0.38, last=0.26
+R TLT: first=-0.27, avg=0.41, last=-0.19
+R GLD: first=0.30, avg=0.10, last=-0.57
+R HYG: first=-0.35, avg=0.38, last=-0.08
+R EEM: first=-0.44, avg=0.51, last=0.05
+TABLE multi_asset_rates.legend 5 legend 5 1
+TITLE Rolling Vol with W-WED-freq and roll_period=156
+H label
+R SPY: first=15.45%, avg=15.93%, last=15.63%
+R TLT: first=12.08%, avg=11.58%, last=13.06%
+R GLD: first=14.85%, avg=15.14%, last=17.18%
+R HYG: first=7.90%, avg=8.03%, last=8.00%
+R EEM: first=21.80%, avg=21.91%, last=23.24%
+TABLE multi_asset_rates.legend 6 legend 4 1
+TITLE 156-span rolling Beta of W-WED-freq returns to SPY,\nestimation starting from 07Jan2015
+H label
+R TLT: avg=-0.17, last=-0.20
+R GLD: avg=0.25, last=0.20
+R HYG: avg=0.30, last=0.25
+R EEM: avg=1.02, last=1.17
+TABLE multi_asset_rates.legend 7 legend 4 1
+TITLE Cumulative alpha using 156-span rolling Beta of W-WED-freq returns to SPY
+H label
+R TLT = 34%
+R GLD = -14%
+R HYG = 7%
+R EEM = 13%
+TABLE multi_asset_rates.legend 8 legend 3 1
+TITLE Sharpe in SPY Bear/Normal/Bull QE-freq regimes
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE multi_asset_rates.legend 9 legend 5 1
+TITLE Boxplot of average QE-freq return conditional on volatility regime of SPY
+H label
+R SPY
+R TLT
+R GLD
+R HYG
+R EEM
+TABLE multi_asset_rates.legend 10 legend 4 1
+TITLE Scatterplot of W-WED-freq returns vs SPY
+H label
+R TLT: y=-0.54X²-0.19X+0.00, R²=7%
+R GLD: y=+1.81X²+0.18X-0.00, R²=5%
+R HYG: y=+0.13X²+0.30X+0.00, R²=36%
+R EEM: y=-1.80X²+1.05X+0.00, R²=54%
+TABLE strategy_rates 1 table 2 14
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Portfolio|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R Portfolio|47%|3.9%|8.3%|0.49|0.24|-21%|-2.5|0.08|11.2%|0.5%|0.39|53%|0.76
+R SPY|69%|5.4%|15.7%|0.35|0.21|-35%|-2.2|0.28|0.0%|0.0%|1.00|100%|1.00
+TABLE strategy_rates 2 table 2 14
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 31Dec2020 - 31Dec2024
+H Portfolio|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R Portfolio|36%|8.0%|8.8%|0.93|0.65|-11%|-1.3|0.18|10.9%|0.9%|0.41|52%|0.77
+R SPY|72%|14.5%|15.4%|0.93|0.76|-23%|-1.5|0.21|0.0%|-0.0%|1.00|100%|1.00
+TABLE strategy_rates 3 heatmap 10 14
+TITLE Monthly Returns
+H |Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|YTD
+R 2024|-0.09|0.39|0.32|0.10|-0.03|-0.12|-0.04|0.35|-0.61|-0.11|-0.37|-0.33|-0.11
+R 2023|-0.35|-0.13|-0.40|0.12|0.17|0.21|-0.22|0.09|-0.08|0.69|0.36|-0.05|0.08
+R 2022|-0.60|0.17|-0.42|0.06|0.01|-0.29|0.36|-0.28|0.22|0.63|0.41|-0.27|-0.01
+R 2021|0.26|0.65|0.27|0.89|0.26|-0.06|0.22|0.13|0.27|0.00|0.71|0.72|1.00
+R 2020|0.64|0.31|-0.09|-0.47|-0.00|-0.07|-0.04|0.25|-0.15|0.01|0.55|1.00|0.40
+R 2019|-0.08|-0.61|0.11|0.46|0.02|-0.07|0.15|0.11|0.11|-0.15|-0.07|0.11|0.01
+R 2018|-0.03|-0.15|-0.10|-0.30|-0.18|0.03|0.38|0.19|-0.28|-0.06|0.74|-0.80|-0.12
+R 2017|-0.03|-0.03|0.19|-0.80|-0.17|0.31|-0.43|0.01|0.08|0.54|-0.31|-0.24|-0.18
+R 2016|0.29|-0.24|-0.00|-0.35|0.04|0.45|0.32|0.29|0.00|0.49|-0.02|-0.13|0.23
+R 2015|0.00|0.00|0.00|0.29|-0.41|0.26|-0.17|-0.03|-0.21|0.30|-0.13|-0.32|-0.09
+TABLE strategy_rates 4 heatmap 2 12
+TITLE YE-returns
+H |Dec-15|Dec-16|Dec-17|Dec-18|Dec-19|Dec-20|Dec-21|Dec-22|Dec-23|Dec-24|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|47%
+R SPY|8%|-1%|-12%|-2%|-5%|11%|57%|-12%|21%|3%|69%
+TABLE strategy_rates.mpl 1 mpl 3 4
+TITLE 
+H Sample|Sharpe|HAC 95% CI|IID 95% CI
+R Full history\nJan2015–Dec2024\nN=520; L=5|0.27|[-0.35, 0.90]|[-0.35, 0.89]
+R Recent 5 years\nJan2020–Dec2024\nN=261; L=4|0.86|[-0.05, 1.78]|[-0.01, 1.74]
+R Recent 3 years\nDec2021–Dec2024\nN=157; L=4|-0.17|[-1.19, 0.84]|[-1.30, 0.95]
+TABLE strategy_rates.mpl 2 mpl 3 4
+TITLE 
+H Sample|Alpha¹|HAC 95% CI|p (2-sided)
+R Latest continuous\nsample\n13Mar19-06Nov24\nN=296; L=5|1.9%|B: [-3.0%, 6.8%]\nPW: [-3.1%, 6.9%]|B: 0.448\nPW: 0.457
+R Recent 5 years\nJan2020–Nov2024\nN=254; L=4|1.8%|B: [-3.7%, 7.2%]\nPW: [-3.9%, 7.4%]|B: 0.529\nPW: 0.541
+R Recent 3 years\nDec2021–Nov2024\nN=150; L=4|-4.1%|B: [-10.3%, 2.2%]\nPW: [-10.5%, 2.4%]|B: 0.201\nPW: 0.216
+TABLE strategy_rates.legend 1 legend 1 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R Portfolio: P.a.=3.9%, Vol=8.3%, Sharpe(rf=0)=0.49, ExSharpe=0.24
+TABLE strategy_rates.legend 2 legend 1 1
+TITLE Running Drawdowns (B-freq)
+H label
+R Portfolio, max dd=-21%, last=-11%
+TABLE strategy_rates.legend 3 legend 1 1
+TITLE Running Time under Water (B-freq)
+H label
+R Portfolio, max=1,503, last=118
+TABLE strategy_rates.legend 4 legend 1 1
+TITLE Rolling total returns with W-WED-freq and roll_period=156
+H label
+R Portfolio: avg=21.09%, last=-0.53%
+TABLE strategy_rates.legend 5 legend 5 1
+TITLE Exposures (W-WED-freq)
+H label
+R SPY: avg=29.4%, last=26.3%
+R TLT: avg=29.3%, last=32.7%
+R GLD: avg=19.5%, last=22.3%
+R HYG: avg=9.7%, last=10.6%
+R EEM: avg=8.8%, last=8.2%
+TABLE strategy_rates.legend 6 legend 6 1
+TITLE 52-period rolling W-WED-freq Two-sided Turnover
+H label
+R Portfolio: avg=24.28%, last=26.12%
+R SPY: avg=6.81%, last=7.02%
+R TLT: avg=7.97%, last=9.70%
+R GLD: avg=4.21%, last=2.44%
+R HYG: avg=1.43%, last=1.29%
+R EEM: avg=3.23%, last=5.68%
+TABLE strategy_rates.legend 7 legend 6 1
+TITLE 52-period rolling W-WED-freq Costs
+H label
+R Portfolio: avg=0.00%, last=0.00%
+R SPY: avg=0.00%, last=0.00%
+R TLT: avg=0.00%, last=0.00%
+R GLD: avg=0.00%, last=0.00%
+R HYG: avg=0.00%, last=0.00%
+R EEM: avg=0.00%, last=0.00%
+TABLE strategy_rates.legend 8 legend 3 1
+TITLE Sharpe ratio attribution to SPY Bear/Normal/Bull regimes of QE returns
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE strategy_rates.legend 9 legend 2 1
+TITLE Number of investable and invested instruments
+H label
+R Investable: first=4, avg=5, last=4
+R Invested: first=0, avg=5, last=5
+TABLE strategy_rates.legend 10 legend 2 1
+TITLE Expanding history
+H label
+R HAC 95% CI
+R Arithmetic Sharpe
+TABLE strategy_rates.legend 11 legend 2 1
+TITLE 5-year rolling
+H label
+R HAC 95% CI
+R Arithmetic Sharpe
+TABLE strategy_rates.legend 12 legend 3 1
+TITLE Expanding latest continuous sample
+H label
+R B 95% CI (primary)
+R PW 95% CI (sensitivity)
+R Mean alpha / year
+TABLE strategy_grouped 1 table 5 11
+TITLE RA performance table with portfolio groups for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R Portfolio|4.0%|8.5%|0.49|-21%|0.09|11.1%|1.9%|0.39|54%|0.31
+R Bonds|0.7%|3.7%|0.20|-10%|-0.02|16.7%|1.0%|-0.04|2%|0.37
+R Commodities|0.5%|3.2%|0.17|-8%|0.19|15.5%|0.3%|0.04|3%|0.74
+R Equities|2.8%|6.4%|0.46|-15%|-0.37|9.7%|0.5%|0.39|94%|0.31
+R SPY|5.4%|15.7%|0.35|-36%|-0.67|0.0%|0.0%|1.00|100%|1.00
+TABLE strategy_grouped 2 heatmap 10 14
+TITLE Monthly Returns
+H |Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|YTD
+R 2024|-0.09|0.39|0.32|0.10|-0.03|-0.12|-0.04|0.35|-0.61|-0.11|-0.37|-0.33|-0.11
+R 2023|-0.35|-0.13|-0.40|0.12|0.17|0.21|-0.22|0.09|-0.08|0.69|0.36|-0.05|0.08
+R 2022|-0.60|0.17|-0.42|0.06|0.01|-0.29|0.36|-0.28|0.22|0.63|0.41|-0.27|-0.01
+R 2021|0.26|0.65|0.27|0.89|0.26|-0.06|0.22|0.13|0.27|0.00|0.71|0.72|1.00
+R 2020|0.64|0.31|-0.09|-0.47|-0.00|-0.07|-0.04|0.25|-0.15|0.01|0.55|1.00|0.40
+R 2019|-0.08|-0.61|0.11|0.46|0.02|-0.07|0.15|0.11|0.11|-0.15|-0.07|0.11|0.01
+R 2018|-0.03|-0.15|-0.10|-0.30|-0.18|0.03|0.38|0.19|-0.28|-0.06|0.74|-0.80|-0.12
+R 2017|-0.03|-0.03|0.19|-0.80|-0.17|0.31|-0.43|0.01|0.08|0.54|-0.31|-0.24|-0.18
+R 2016|0.32|-0.27|-0.00|-0.35|0.04|0.45|0.32|0.29|0.00|0.49|-0.02|-0.13|0.23
+R 2015|-0.19|0.10|0.19|0.32|-0.46|0.29|-0.19|-0.03|-0.23|0.33|-0.15|-0.36|-0.08
+TABLE strategy_grouped 3 heatmap 5 12
+TITLE YE-returns by groups
+H |2015|2016|2017|2018|2019|2020|2021|2022|2023|2024|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|48%
+R Bonds|-6%|4%|-1%|-2%|1%|10%|3%|7%|-0%|-8%|7%
+R Commodities|0%|4%|-2%|-2%|1%|-1%|10%|-2%|-4%|1%|5%
+R Equities|3%|1%|-4%|-1%|-1%|6%|23%|-6%|8%|3%|32%
+R SPY|8%|-1%|-12%|-2%|-5%|11%|57%|-12%|21%|3%|69%
+TABLE strategy_grouped.mpl 1 mpl 3 4
+TITLE 
+H Sample|Sharpe|HAC 95% CI|IID 95% CI
+R Full history\nJan2015–Dec2024\nN=520; L=5|0.53|[-0.09, 1.14]|[-0.10, 1.15]
+R Recent 5 years\nJan2020–Dec2024\nN=261; L=4|1.10|[0.18, 2.01]|[0.22, 1.98]
+R Recent 3 years\nDec2021–Dec2024\nN=157; L=4|0.09|[-0.92, 1.10]|[-1.04, 1.22]
+TABLE strategy_grouped.mpl 2 mpl 3 4
+TITLE 
+H Sample|Alpha¹|HAC 95% CI|p (2-sided)
+R Full eligible history\nJan2016–Nov2024\nN=460; L=5|2.3%|B: [-1.5%, 6.1%]\nPW: [-1.5%, 6.1%]|B: 0.231\nPW: 0.237
+R Recent 5 years\nJan2020–Nov2024\nN=254; L=4|3.2%|B: [-2.4%, 8.7%]\nPW: [-2.6%, 8.9%]|B: 0.265\nPW: 0.279
+R Recent 3 years\nDec2021–Nov2024\nN=150; L=4|-3.1%|B: [-9.4%, 3.2%]\nPW: [-9.6%, 3.4%]|B: 0.336\nPW: 0.352
+TABLE strategy_grouped.text 1 text 15 1
+TITLE Holdings alpha coverage audit\nPortfolio
+H line
+R Benchmark: SPY; grid W-WED; beta span/warm-up 52.
+R Actual signed holdings weight betas; exposure chart uses absolute NAV weights.
+R Own eligible beta first; mapped proxy second; bounded missing-beta dust last.
+R Dust caps: 0.01 bp per instrument; 0.1 bp gross total.
+R Eligible alpha returns: 460/520; strict comparator: 412/520.
+R Direct exposure: mean 8875 bp; max 1e+04 bp; 467 dates >0.
+R Proxy exposure: mean 92.07 bp; max 1128 bp; 48 dates >0.
+R Omitted exposure: mean 0 bp; max 0 bp; 0 dates >0.
+R Uncovered exposure: mean 1033 bp; max 1e+04 bp; 60 dates >0.
+R Unknown opening weights: 0 dates; their exposure is unknown, not zero.
+R Explicit instrument -> proxy mappings (no automatic selection):
+R   EEM -> SPY
+R Excluded alpha return dates (coverage or nonfinite realised returns):
+R   14Jan2015 - 13Jan2016 (53 dates)
+R   13Nov2024 - 25Dec2024 (7 dates)
+TABLE strategy_grouped 4 table 5 9
+TITLE Risk-Adjusted Performance
+H Asset|Start date|End date|P.a. return|Vol|Sharpe (rf=0)|Max DD|Max DD/Vol|Skewness
+R SPY|02Jan15|31Dec24|5.4%|15.7%|0.34|-36%|-2.3|-0.67
+R TLT|02Jan15|31Dec24|0.9%|12.1%|0.07|-31%|-2.6|-0.13
+R GLD|02Jan15|31Dec24|1.3%|14.8%|0.09|-34%|-2.3|0.10
+R HYG|02Jan15|05Nov24|1.9%|7.9%|0.24|-17%|-2.1|0.21
+R EEM|26Feb16|31Dec24|8.5%|22.1%|0.39|-41%|-1.8|0.07
+TABLE strategy_grouped.legend 1 legend 1 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R Portfolio: P.a. return=4.0%, Vol=8.5%, Sharpe (rf=0)=0.49
+TABLE strategy_grouped.legend 2 legend 1 1
+TITLE Running Drawdowns (B-freq)
+H label
+R Portfolio, max dd=-21%, last=-11%
+TABLE strategy_grouped.legend 3 legend 1 1
+TITLE Running Time under Water (B-freq)
+H label
+R Portfolio, max=1,503, last=118
+TABLE strategy_grouped.legend 4 legend 1 1
+TITLE Rolling total returns with B-freq and roll_period=260
+H label
+R Portfolio: avg=5.78%, last=-4.20%
+TABLE strategy_grouped.legend 5 legend 3 1
+TITLE Exposures (W-WED-freq)
+H label
+R Bonds: avg=40.5%, last=43.3%
+R Commodities: avg=20.2%, last=22.3%
+R Equities: avg=39.2%, last=34.5%
+TABLE strategy_grouped.legend 6 legend 4 1
+TITLE 260-period rolling B-freq Two-sided Turnover
+H label
+R Portfolio: avg=22.50%, last=31.28%
+R Bonds: avg=8.73%, last=10.88%
+R Commodities: avg=3.96%, last=0.46%
+R Equities: avg=9.81%, last=19.94%
+TABLE strategy_grouped.legend 7 legend 4 1
+TITLE 260-period rolling B-freq Costs
+H label
+R Portfolio: avg=0.00%, last=0.00%
+R Bonds: avg=0.00%, last=0.00%
+R Commodities: avg=0.00%, last=0.00%
+R Equities: avg=0.00%, last=0.00%
+TABLE strategy_grouped.legend 8 legend 3 1
+TITLE Sharpe ratio attribution by groups to SPY Bear/Normal/Bull regimes of QE returns
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE strategy_grouped.legend 9 legend 2 1
+TITLE Number of investable and invested instruments
+H label
+R Investable: first=4, avg=5, last=4
+R Invested: first=4, avg=5, last=5
+TABLE strategy_grouped.legend 10 legend 2 1
+TITLE Expanding history
+H label
+R HAC 95% CI
+R Arithmetic Sharpe
+TABLE strategy_grouped.legend 11 legend 2 1
+TITLE 5-year rolling
+H label
+R HAC 95% CI
+R Arithmetic Sharpe
+TABLE strategy_grouped.legend 12 legend 3 1
+TITLE Expanding history
+H label
+R B 95% CI (primary)
+R PW 95% CI (sensitivity)
+R Mean alpha / year
+TABLE strategy_grouped.legend 13 legend 4 1
+TITLE 
+H label
+R direct
+R proxy
+R omitted
+R uncovered
+TABLE strategy_grouped.legend 14 legend 3 1
+TITLE Risk Attribution with Independent B-freq 99%-VAR with 33-span ewma vols
+H label
+R Bonds: avg=31.6%, last=34.6%
+R Commodities: avg=21.2%, last=25.5%
+R Equities: avg=47.2%, last=39.9%
+TABLE strategy_grouped.legend 15 legend 3 1
+TITLE Risk Attribution with Correlated B-freq 99%-VAR with 33-span ewma covar
+H label
+R Bonds: avg=28.5%, last=35.1%
+R Commodities: avg=23.1%, last=27.3%
+R Equities: avg=48.4%, last=37.6%
+TABLE strategy_grouped.legend 16 legend 4 1
+TITLE Independent B-freq 99%-VAR with 33-span ewma vols
+H label
+R Total: avg=2.04%, min=0.00%, max=3.14%, last=2.12%
+R Bonds: avg=0.64%, min=0.00%, max=1.20%, last=0.61%
+R Commodities: avg=0.43%, min=0.00%, max=0.89%, last=0.52%
+R Equities: avg=0.97%, min=0.00%, max=2.02%, last=0.98%
+TABLE strategy_grouped.legend 17 legend 4 1
+TITLE Correlated B-freq 99%-VAR with 33-span ewma covar
+H label
+R Total: avg=1.18%, min=0.00%, max=2.06%, last=1.26%
+R Bonds: avg=0.53%, min=0.00%, max=1.13%, last=0.58%
+R Commodities: avg=0.43%, min=0.00%, max=0.89%, last=0.52%
+R Equities: avg=0.91%, min=0.00%, max=2.00%, last=0.83%
+TABLE strategy_grouped.legend 18 legend 2 1
+TITLE Portfolio EWM 13-span vols of W-WED-freq returns
+H label
+R instrument weighted vol: avg=8.25%, last=8.75%
+R strategy returns vol: avg=8.37%, last=8.91%
+TABLE strategy_grouped.legend 19 legend 1 1
+TITLE Rolling 52-span holdings-weighted beta (W-WED-freq),\n52-return warm-up, first shown 13Jan2016
+H label
+R SPY: avg=0.40, last=0.36
+TABLE strategy_grouped.legend 20 legend 2 1
+TITLE Cumulative return attribution using rolling 52-span beta of W-WED-freq returns
+H label
+R SPY = 24%
+R Alpha = 23%
+TABLE strategy_grouped.legend 21 legend 5 1
+TITLE QE-returns by groups conditional on vols SPY
+H label
+R SPY
+R Portfolio
+R Bonds
+R Commodities
+R Equities
+TABLE strategy_grouped.legend 22 legend 3 1
+TITLE Aggregated by groups on past date 11Dec2024
+H label
+R Total
+R Net Long
+R Net Short
+TABLE strategy_grouped.legend 23 legend 3 1
+TITLE Weights by groups on current date 31Dec2024
+H label
+R Total
+R Net Long
+R Net Short
+TABLE strategy_grouped.legend 24 legend 2 1
+TITLE Bonds by instrument
+H label
+R 11Dec2024
+R 31Dec2024
+TABLE strategy_grouped.legend 25 legend 2 1
+TITLE Commodities by instrument
+H label
+R 11Dec2024
+R 31Dec2024
+TABLE strategy_grouped.legend 26 legend 2 1
+TITLE Equities by instrument
+H label
+R 11Dec2024
+R 31Dec2024
+TABLE strategy_grouped.legend 27 legend 3 1
+TITLE Bonds aggregated
+H label
+R Total: avg=41%, min=35%, max=47%, last=43%
+R Net Long: avg=41%, min=35%, max=47%, last=43%
+R Net Short: avg=0%, min=0%, max=0%, last=0%
+TABLE strategy_grouped.legend 28 legend 2 1
+TITLE Bonds by instrument
+H label
+R TLT: avg=30%, min=26%, max=36%, last=33%
+R HYG: avg=10%, min=9%, max=12%, last=11%
+TABLE strategy_grouped.legend 29 legend 3 1
+TITLE Commodities aggregated
+H label
+R Total: avg=20%, min=17%, max=24%, last=22%
+R Net Long: avg=20%, min=17%, max=24%, last=22%
+R Net Short: avg=0%, min=0%, max=0%, last=0%
+TABLE strategy_grouped.legend 30 legend 1 1
+TITLE Commodities by instrument
+H label
+R GLD: avg=20%, min=17%, max=24%, last=22%
+TABLE strategy_grouped.legend 31 legend 3 1
+TITLE Equities aggregated
+H label
+R Total: avg=39%, min=30%, max=45%, last=34%
+R Net Long: avg=39%, min=30%, max=45%, last=34%
+R Net Short: avg=0%, min=0%, max=0%, last=0%
+TABLE strategy_grouped.legend 32 legend 2 1
+TITLE Equities by instrument
+H label
+R SPY: avg=30%, min=26%, max=38%, last=26%
+R EEM: avg=9%, min=0%, max=13%, last=8%
+TABLE strategy_grouped.legend 33 legend 3 1
+TITLE Bonds aggregated
+H label
+R Total = 7%
+R Net Long = 7%
+R Net Short = 0%
+TABLE strategy_grouped.legend 34 legend 2 1
+TITLE Bonds by instrument
+H label
+R TLT = 5%
+R HYG = 2%
+TABLE strategy_grouped.legend 35 legend 3 1
+TITLE Commodities aggregated
+H label
+R Total = 5%
+R Net Long = 5%
+R Net Short = 0%
+TABLE strategy_grouped.legend 36 legend 1 1
+TITLE Commodities by instrument
+H label
+R GLD = 5%
+TABLE strategy_grouped.legend 37 legend 3 1
+TITLE Equities aggregated
+H label
+R Total = 30%
+R Net Long = 30%
+R Net Short = 0%
+TABLE strategy_grouped.legend 38 legend 2 1
+TITLE Equities by instrument
+H label
+R SPY = 20%
+R EEM = 10%
+TABLE strategy_signal 1 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 16Feb2022 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R TrendCarry|1.4%|8.1%|0.16|-12%|-0.01|17.0%|1.4%|0.04|1%|0.78
+R SPY|6.5%|15.6%|0.44|-21%|-0.75|0.0%|-0.0%|1.00|100%|1.00
+TABLE strategy_signal 2 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 16Feb2022 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R TrendCarry|1.4%|8.1%|0.16|-12%|-0.01|17.0%|1.4%|0.04|1%|0.78
+R SPY|6.5%|15.6%|0.44|-21%|-0.75|0.0%|-0.0%|1.00|100%|1.00
+TABLE strategy_signal 3 heatmap 3 14
+TITLE Monthly Returns
+H |Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|YTD
+R 2024|0.14|1.00|0.65|0.24|0.25|0.33|-0.40|0.31|-0.10|-0.86|-0.06|0.44|1.00
+R 2023|-0.23|0.12|0.76|-0.48|-0.58|-0.09|-0.41|0.34|0.18|0.04|0.38|0.43|0.21
+R 2022||0.05|-0.67|0.05|-0.40|0.68|-0.22|-0.20|-0.56|0.02|0.36|-0.54|-0.73
+TABLE strategy_signal 4 heatmap 2 5
+TITLE YE-returns
+H |2022|2023|2024|Total
+R TrendCarry|-7%|2%|10%|4%
+R SPY|-3%|21%|3%|20%
+TABLE strategy_signal.bars 1 bars 4 3
+TITLE Total by groups
+H |03Dec2024|31Dec2024
+R Equities|-0.5354016170285746|-0.6940610528551692
+R Bonds|-0.8625530999168267|-0.7872708531433071
+R Commodities|-0.197485100514273|0.3245201541986245
+R Credit|0.4018561916995901|0.3716487394142078
+TABLE strategy_signal.barsfmt 1 barsfmt 4 3
+TITLE Total by groups
+H {:,.1f}|03Dec2024|31Dec2024
+R Equities|-0.5|-0.7
+R Bonds|-0.9|-0.8
+R Commodities|-0.2|0.3
+R Credit|0.4|0.4
+TABLE strategy_signal.bars 2 bars 2 3
+TITLE Equities
+H |03Dec2024|31Dec2024
+R SPY|-0.5977011853993499|-0.7116549900171798
+R EEM|-0.4731020486577992|-0.6764671156931585
+TABLE strategy_signal.barsfmt 2 barsfmt 2 3
+TITLE Equities
+H {:,.1f}|03Dec2024|31Dec2024
+R SPY|-0.6|-0.7
+R EEM|-0.5|-0.7
+TABLE strategy_signal.bars 3 bars 1 3
+TITLE Bonds
+H |03Dec2024|31Dec2024
+R TLT|-0.8625530999168267|-0.7872708531433071
+TABLE strategy_signal.barsfmt 3 barsfmt 1 3
+TITLE Bonds
+H {:,.1f}|03Dec2024|31Dec2024
+R TLT|-0.9|-0.8
+TABLE strategy_signal.bars 4 bars 1 3
+TITLE Commodities
+H |03Dec2024|31Dec2024
+R GLD|-0.197485100514273|0.3245201541986245
+TABLE strategy_signal.barsfmt 4 barsfmt 1 3
+TITLE Commodities
+H {:,.1f}|03Dec2024|31Dec2024
+R GLD|-0.2|0.3
+TABLE strategy_signal.bars 5 bars 1 3
+TITLE Credit
+H |03Dec2024|31Dec2024
+R HYG|0.4018561916995901|0.3716487394142078
+TABLE strategy_signal.barsfmt 5 barsfmt 1 3
+TITLE Credit
+H {:,.1f}|03Dec2024|31Dec2024
+R HYG|0.4|0.4
+TABLE strategy_signal.bars 6 bars 4 5
+TITLE Total by groups  (using deflator for STIR=0.10)
+H |momentum_change|carry_change|target_vol_change|port_leverage_change
+R Equities|-0.0046985042243186375|-0.05333752344900619|0.014099896403506937|-0.02723173976065812
+R Bonds|0.0814439385984117|4.890932084723091e-05|0.005818064226230696|-0.03340511792412742
+R Commodities|0.08480083426085619|0.08129398495781018|-0.011642203792477884|0.0024972246746989097
+R Credit|-0.009186824298623511|-0.01477799082694104|0.0|-0.023895326110915167
+TABLE strategy_signal.barsfmt 6 barsfmt 4 5
+TITLE Total by groups  (using deflator for STIR=0.10)
+H {:,.1%}|momentum_change|carry_change|target_vol_change|port_leverage_change
+R Equities|-0.5%|-5.3%|1.4%|-2.7%
+R Bonds|8.1%|0.0%|0.6%|-3.3%
+R Commodities|8.5%|8.1%|-1.2%|0.2%
+R Credit|-0.9%|-1.5%|0.0%|-2.4%
+TABLE strategy_signal.bars 7 bars 2 5
+TITLE Equities
+H |momentum_change|carry_change|target_vol_change|port_leverage_change
+R SPY|-0.01271370114256709|-0.02200372224352626|0.011260384865100696|-0.01361586988032906
+R EEM|0.008015196918248452|-0.03133380120547993|0.0028395115384062413|-0.01361586988032906
+TABLE strategy_signal.barsfmt 7 barsfmt 2 5
+TITLE Equities
+H {:,.1%}|momentum_change|carry_change|target_vol_change|port_leverage_change
+R SPY|-1.3%|-2.2%|1.1%|-1.4%
+R EEM|0.8%|-3.1%|0.3%|-1.4%
+TABLE strategy_signal.bars 8 bars 1 5
+TITLE Bonds
+H |momentum_change|carry_change|target_vol_change|port_leverage_change
+R TLT|0.0814439385984117|4.890932084723091e-05|0.005818064226230696|-0.03340511792412742
+TABLE strategy_signal.barsfmt 8 barsfmt 1 5
+TITLE Bonds
+H {:,.1%}|momentum_change|carry_change|target_vol_change|port_leverage_change
+R TLT|8.1%|0.0%|0.6%|-3.3%
+TABLE strategy_signal.bars 9 bars 1 5
+TITLE Commodities
+H |momentum_change|carry_change|target_vol_change|port_leverage_change
+R GLD|0.08480083426085619|0.08129398495781018|-0.011642203792477884|0.0024972246746989097
+TABLE strategy_signal.barsfmt 9 barsfmt 1 5
+TITLE Commodities
+H {:,.1%}|momentum_change|carry_change|target_vol_change|port_leverage_change
+R GLD|8.5%|8.1%|-1.2%|0.2%
+TABLE strategy_signal.bars 10 bars 1 5
+TITLE Credit
+H |momentum_change|carry_change|target_vol_change|port_leverage_change
+R HYG|-0.009186824298623511|-0.01477799082694104|0.0|-0.023895326110915167
+TABLE strategy_signal.barsfmt 10 barsfmt 1 5
+TITLE Credit
+H {:,.1%}|momentum_change|carry_change|target_vol_change|port_leverage_change
+R HYG|-0.9%|-1.5%|0.0%|-2.4%
+TABLE strategy_signal.suptitle 1 suptitle 1 1
+TITLE TrendCarry factsheet
+H suptitle
+R TrendCarry factsheet
+TABLE strategy_signal.suptitle 2 suptitle 1 1
+TITLE TrendCarry Signals for period 03Dec2024 and 31Dec2024; min, max = [-1.00, 1.00]
+H suptitle
+R TrendCarry Signals for period 03Dec2024 and 31Dec2024; min, max = [-1.00, 1.00]
+TABLE strategy_signal.suptitle 3 suptitle 1 1
+TITLE TrendCarry Attribution of changes in weights for period 03Dec2024 - 31Dec2024 using last 20 B-freq periods
+H suptitle
+R TrendCarry Attribution of changes in weights for period 03Dec2024 - 31Dec2024 using last 20 B-freq periods
+TABLE strategy_signal.legend 1 legend 2 1
+TITLE Total by groups
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal.legend 2 legend 2 1
+TITLE Equities
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal.legend 3 legend 2 1
+TITLE Bonds
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal.legend 4 legend 2 1
+TITLE Commodities
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal.legend 5 legend 2 1
+TITLE Credit
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal.legend 6 legend 4 1
+TITLE Total by groups  (using deflator for STIR=0.10)
+H label
+R momentum_change
+R carry_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal.legend 7 legend 4 1
+TITLE Equities
+H label
+R momentum_change
+R carry_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal.legend 8 legend 4 1
+TITLE Bonds
+H label
+R momentum_change
+R carry_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal.legend 9 legend 4 1
+TITLE Commodities
+H label
+R momentum_change
+R carry_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal.legend 10 legend 4 1
+TITLE Credit
+H label
+R momentum_change
+R carry_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal_stir 1 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 16Feb2022 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R TrendNoCarry|1.4%|8.1%|0.16|-12%|-0.01|17.0%|1.4%|0.04|1%|0.78
+R SPY|6.5%|15.6%|0.44|-21%|-0.75|0.0%|-0.0%|1.00|100%|1.00
+TABLE strategy_signal_stir 2 table 2 11
+TITLE RA performance table  for W-WED-freq returns with beta to SPY: 16Feb2022 - 31Dec2024
+H Portfolio|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R TrendNoCarry|1.4%|8.1%|0.16|-12%|-0.01|17.0%|1.4%|0.04|1%|0.78
+R SPY|6.5%|15.6%|0.44|-21%|-0.75|0.0%|-0.0%|1.00|100%|1.00
+TABLE strategy_signal_stir 3 heatmap 3 14
+TITLE Monthly Returns
+H |Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|YTD
+R 2024|0.14|1.00|0.65|0.24|0.25|0.33|-0.40|0.31|-0.10|-0.86|-0.06|0.44|1.00
+R 2023|-0.23|0.12|0.76|-0.48|-0.58|-0.09|-0.41|0.34|0.18|0.04|0.38|0.43|0.21
+R 2022||0.05|-0.67|0.05|-0.40|0.68|-0.22|-0.20|-0.56|0.02|0.36|-0.54|-0.73
+TABLE strategy_signal_stir 4 heatmap 2 5
+TITLE YE-returns
+H |2022|2023|2024|Total
+R TrendNoCarry|-7%|2%|10%|4%
+R SPY|-3%|21%|3%|20%
+TABLE strategy_signal_stir.bars 1 bars 3 3
+TITLE Total by groups
+H |03Dec2024|31Dec2024
+R STIR|-0.23034845410861832|-0.20781105686454968
+R Equities|-0.5354016170285746|-0.6940610528551692
+R Commodities|-0.197485100514273|0.3245201541986245
+TABLE strategy_signal_stir.barsfmt 1 barsfmt 3 3
+TITLE Total by groups
+H {:,.1f}|03Dec2024|31Dec2024
+R STIR|-0.2|-0.2
+R Equities|-0.5|-0.7
+R Commodities|-0.2|0.3
+TABLE strategy_signal_stir.bars 2 bars 2 3
+TITLE STIR
+H |03Dec2024|31Dec2024
+R TLT|-0.8625530999168267|-0.7872708531433071
+R HYG|0.4018561916995901|0.3716487394142078
+TABLE strategy_signal_stir.barsfmt 2 barsfmt 2 3
+TITLE STIR
+H {:,.1f}|03Dec2024|31Dec2024
+R TLT|-0.9|-0.8
+R HYG|0.4|0.4
+TABLE strategy_signal_stir.bars 3 bars 2 3
+TITLE Equities
+H |03Dec2024|31Dec2024
+R SPY|-0.5977011853993499|-0.7116549900171798
+R EEM|-0.4731020486577992|-0.6764671156931585
+TABLE strategy_signal_stir.barsfmt 3 barsfmt 2 3
+TITLE Equities
+H {:,.1f}|03Dec2024|31Dec2024
+R SPY|-0.6|-0.7
+R EEM|-0.5|-0.7
+TABLE strategy_signal_stir.bars 4 bars 1 3
+TITLE Commodities
+H |03Dec2024|31Dec2024
+R GLD|-0.197485100514273|0.3245201541986245
+TABLE strategy_signal_stir.barsfmt 4 barsfmt 1 3
+TITLE Commodities
+H {:,.1f}|03Dec2024|31Dec2024
+R GLD|-0.2|0.3
+TABLE strategy_signal_stir.bars 5 bars 3 4
+TITLE Total by groups  (using deflator for STIR=0.10)
+H |momentum_change|target_vol_change|port_leverage_change
+R STIR|0.0007673150352358951|-9.77619001725974e-05|-0.0018294765964797515
+R Equities|-0.11508901449339859|-0.008433163921642573|0.06726704866604656
+R Commodities|0.2293903896022231|0.00047241925069430805|-0.04724319938284569
+TABLE strategy_signal_stir.barsfmt 5 barsfmt 3 4
+TITLE Total by groups  (using deflator for STIR=0.10)
+H {:,.1%}|momentum_change|target_vol_change|port_leverage_change
+R STIR|0.1%|-0.0%|-0.2%
+R Equities|-11.5%|-0.8%|6.7%
+R Commodities|22.9%|0.0%|-4.7%
+TABLE strategy_signal_stir.bars 6 bars 2 4
+TITLE STIR
+H |momentum_change|target_vol_change|port_leverage_change
+R TLT|-0.05885685518349611|-0.000977619001725974|-0.009147382982398757
+R HYG|0.06653000553585506|-0.0|-0.009147382982398757
+TABLE strategy_signal_stir.barsfmt 6 barsfmt 2 4
+TITLE STIR
+H {:,.1%}|momentum_change|target_vol_change|port_leverage_change
+R TLT|-5.9%|-0.1%|-0.9%
+R HYG|6.7%|-0.0%|-0.9%
+TABLE strategy_signal_stir.bars 7 bars 2 4
+TITLE Equities
+H |momentum_change|target_vol_change|port_leverage_change
+R SPY|-0.06005321764109453|-0.0036545763837802555|0.03363352433302328
+R EEM|-0.05503579685230406|-0.004778587537862318|0.03363352433302328
+TABLE strategy_signal_stir.barsfmt 7 barsfmt 2 4
+TITLE Equities
+H {:,.1%}|momentum_change|target_vol_change|port_leverage_change
+R SPY|-6.0%|-0.4%|3.4%
+R EEM|-5.5%|-0.5%|3.4%
+TABLE strategy_signal_stir.bars 8 bars 1 4
+TITLE Commodities
+H |momentum_change|target_vol_change|port_leverage_change
+R GLD|0.2293903896022231|0.00047241925069430805|-0.04724319938284569
+TABLE strategy_signal_stir.barsfmt 8 barsfmt 1 4
+TITLE Commodities
+H {:,.1%}|momentum_change|target_vol_change|port_leverage_change
+R GLD|22.9%|0.0%|-4.7%
+TABLE strategy_signal_stir.suptitle 1 suptitle 1 1
+TITLE TrendNoCarry factsheet
+H suptitle
+R TrendNoCarry factsheet
+TABLE strategy_signal_stir.suptitle 2 suptitle 1 1
+TITLE TrendNoCarry Signals for period 03Dec2024 and 31Dec2024; min, max = [-0.50, 0.75]
+H suptitle
+R TrendNoCarry Signals for period 03Dec2024 and 31Dec2024; min, max = [-0.50, 0.75]
+TABLE strategy_signal_stir.suptitle 3 suptitle 1 1
+TITLE TrendNoCarry Attribution of changes in weights for period 15Nov2024 - 29Nov2024 using last 10 B-freq periods
+H suptitle
+R TrendNoCarry Attribution of changes in weights for period 15Nov2024 - 29Nov2024 using last 10 B-freq periods
+TABLE strategy_signal_stir.legend 1 legend 2 1
+TITLE Total by groups
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal_stir.legend 2 legend 2 1
+TITLE STIR
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal_stir.legend 3 legend 2 1
+TITLE Equities
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal_stir.legend 4 legend 2 1
+TITLE Commodities
+H label
+R 03Dec2024
+R 31Dec2024
+TABLE strategy_signal_stir.legend 5 legend 3 1
+TITLE Total by groups  (using deflator for STIR=0.10)
+H label
+R momentum_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal_stir.legend 6 legend 3 1
+TITLE STIR
+H label
+R momentum_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal_stir.legend 7 legend 3 1
+TITLE Equities
+H label
+R momentum_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_signal_stir.legend 8 legend 3 1
+TITLE Commodities
+H label
+R momentum_change
+R target_vol_change
+R port_leverage_change
+TABLE strategy_benchmark 1 table 8 14
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R Portfolio|47%|3.9%|8.3%|0.49|0.24|-21%|-2.5|0.08|11.2%|0.5%|0.39|53%|0.76
+R Benchmark60/40|49%|4.1%|9.0%|0.47|0.23|-22%|-2.4|0.19|9.8%|0.3%|0.47|67%|0.83
+R Portfolio-Bonds|7%|0.7%|3.6%|0.21|-0.36|-10%|-2.7|-0.04|16.7%|-1.1%|-0.03|2%|0.34
+R Portfolio-Commodities|4%|0.4%|3.1%|0.13|-0.53|-8%|-2.4|0.05|15.5%|-1.8%|0.04|3%|0.07
+R Portfolio-Equities|32%|2.9%|6.3%|0.46|0.13|-15%|-2.3|0.27|9.9%|-0.7%|0.38|92%|0.21
+R Benchmark60/40-Bonds|4%|0.4%|3.6%|0.12|-0.44|-10%|-2.8|-0.05|17.1%|-1.2%|-0.06|8%|0.25
+R Benchmark60/40-Commodities|5%|0.5%|3.1%|0.18|-0.47|-8%|-2.4|0.06|15.5%|-1.6%|0.04|3%|0.10
+R Benchmark60/40-Equities|35%|3.1%|7.8%|0.40|0.13|-18%|-2.4|0.33|8.0%|-0.9%|0.50|99%|0.00
+TABLE strategy_benchmark 2 table 8 14
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 31Dec2020 - 31Dec2024
+H Asset|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R Portfolio|36%|8.0%|8.8%|0.93|0.65|-11%|-1.3|0.18|10.9%|0.9%|0.41|52%|0.77
+R Benchmark60/40|36%|8.1%|9.3%|0.87|0.61|-12%|-1.3|0.19|9.9%|0.1%|0.48|63%|0.96
+R Portfolio-Bonds|2%|0.4%|3.8%|0.13|-0.46|-10%|-2.6|-0.48|16.5%|-1.2%|-0.04|2%|0.52
+R Portfolio-Commodities|4%|1.0%|3.5%|0.31|-0.34|-8%|-2.2|0.04|15.2%|-1.7%|0.04|4%|0.34
+R Portfolio-Equities|29%|6.6%|6.5%|1.01|0.64|-10%|-1.5|0.28|9.4%|-0.7%|0.41|94%|0.39
+R Benchmark60/40-Bonds|-1%|-0.3%|3.8%|-0.06|-0.65|-10%|-2.7|-0.45|16.9%|-1.6%|-0.07|7%|0.39
+R Benchmark60/40-Commodities|4%|1.0%|3.5%|0.31|-0.34|-8%|-2.2|0.03|15.2%|-1.7%|0.04|4%|0.34
+R Benchmark60/40-Equities|33%|7.3%|7.7%|0.93|0.62|-12%|-1.5|0.28|7.7%|-1.1%|0.50|100%|0.00
+TABLE strategy_benchmark 3 heatmap 2 12
+TITLE 
+H |Dec-15|Dec-16|Dec-17|Dec-18|Dec-19|Dec-20|Dec-21|Dec-22|Dec-23|Dec-24|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|47%
+R Benchmark60/40|1%|8%|-8%|-4%|-1%|15%|39%|-0%|4%|-6%|49%
+TABLE strategy_benchmark.mpl 1 mpl 3 4
+TITLE 
+H Sample|ΔSharpe|HAC 95% CI|p (2-sided)
+R Full history\nJan2015–Dec2024\nN=520; L=5|0.00|[-0.16, 0.16]|0.984
+R Recent 5 years\nJan2020–Dec2024\nN=261; L=4|0.04|[-0.16, 0.24]|0.671
+R Recent 3 years\nDec2021–Dec2024\nN=157; L=4|-0.03|[-0.28, 0.22]|0.830
+TABLE strategy_benchmark.mpl 2 mpl 3 4
+TITLE 
+H Sample|ΔAlpha¹|HAC 95% CI|p (2-sided)
+R Full eligible history\nJan2015–Nov2024\nN=300/513; L=—|—|B: —\nPW: —|B: N/A\nPW: N/A
+R Recent 5 years\nJan2020–Nov2024\nN=254; L=4|0.5%|B: [-1.1%, 2.2%]\nPW: [-1.1%, 2.2%]|B: 0.524\nPW: 0.524
+R Recent 3 years\nDec2021–Nov2024\nN=150; L=4|-0.1%|B: [-2.2%, 2.0%]\nPW: [-2.2%, 2.0%]|B: 0.918\nPW: 0.918
+TABLE strategy_benchmark.mpl 3 mpl 4 8
+TITLE 
+H  |Portfolio\nWeight Ave|Benchmark60/40\nWeight Ave|Portfolio\nReturn Total|Benchmark60/40\nReturn Total|Asset\nAllocation|Instrument\nSelection|Total\nActive
+R Bonds|39%|30%|6%|2%|4%|-0%|4%
+R Commodities|19%|20%|4%|6%|-3%|0%|-3%
+R Equities|38%|50%|37%|41%|-8%|5%|-3%
+R Total Sum|97%|99%|47%|49%|-6%|4%|-2%
+TABLE strategy_benchmark 4 table 5 9
+TITLE 
+H |Portfolio-Benchmark60/40 total perf|IR|Portfolio total perf|Benchmark60/40 total perf|Portfolio an turnover|Benchmark60/40 an turnover|Portfolio an cost|Benchmark60/40 an cost
+R EEM|10.36%|3.23%|10.36%|0.00%|4.28%|0.00%|0.00%|0.00%
+R GLD|-1.79%|-2.80%|3.96%|5.75%|5.58%|8.95%|0.00%|0.00%
+R HYG| |1.57%| | |2.12%|0.00%|0.00%|0.00%
+R SPY|-13.62%|-2.53%|19.79%|33.42%|9.10%|19.41%|0.00%|0.00%
+R TLT|1.07%|1.17%|5.86%|4.79%|10.14%|14.06%|0.00%|0.00%
+TABLE strategy_benchmark 5 table 5 9
+TITLE Risk-Adjusted Performance
+H Asset|Start date|End date|P.a.|Vol|Sharpe(rf=0)|MaxDD|MaxDD/Vol|Skew
+R SPY|02Jan15|31Dec24|5.4%|15.7%|0.34|-36%|-2.3|-0.67
+R TLT|02Jan15|31Dec24|0.9%|12.1%|0.07|-31%|-2.6|-0.13
+R GLD|02Jan15|31Dec24|1.3%|14.8%|0.09|-34%|-2.3|0.10
+R HYG|02Jan15|05Nov24|1.9%|7.9%|0.24|-17%|-2.1|0.21
+R EEM|26Feb16|31Dec24|8.5%|22.1%|0.39|-41%|-1.8|0.07
+TABLE strategy_benchmark.legend 1 legend 2 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R Portfolio: P.a.=3.9%, Vol=8.3%, Sharpe(rf=0)=0.49, ExSharpe=0.24
+R Benchmark60/40: P.a.=4.1%, Vol=9.0%, Sharpe(rf=0)=0.47, ExSharpe=0.23
+TABLE strategy_benchmark.legend 2 legend 2 1
+TITLE Running Drawdowns (B-freq)
+H label
+R Portfolio, max dd=-21%, last=-11%
+R Benchmark60/40, max dd=-23%, last=-12%
+TABLE strategy_benchmark.legend 3 legend 2 1
+TITLE Rolling time under water (B-freq)
+H label
+R Portfolio, max=1,503, last=118
+R Benchmark60/40, max=1,530, last=118
+TABLE strategy_benchmark.legend 4 legend 2 1
+TITLE Rolling Sharpe with W-WED-freq and roll_period=156
+H label
+R Portfolio: avg=0.66, last=-0.02
+R Benchmark60/40: avg=0.61, last=-0.01
+TABLE strategy_benchmark.legend 5 legend 2 1
+TITLE Portfolio net exposures (W-WED-freq)
+H label
+R Portfolio: avg=97%, last=100%
+R Benchmark60/40: avg=99%, last=100%
+TABLE strategy_benchmark.legend 6 legend 2 1
+TITLE 52-period rolling W-WED-freq Two-sided Turnover
+H label
+R Portfolio: avg=24%, last=26%
+R Benchmark60/40: avg=33%, last=37%
+TABLE strategy_benchmark.legend 7 legend 2 1
+TITLE 52-period rolling W-WED-freq Costs %
+H label
+R Portfolio: avg=0.00%, last=0.00%
+R Benchmark60/40: avg=0.00%, last=0.00%
+TABLE strategy_benchmark.legend 8 legend 3 1
+TITLE Sharpe in SPY Bear/Normal/Bull QE-freq regimes
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE strategy_benchmark.legend 9 legend 2 1
+TITLE 156-span rolling annualised Alpha of W-WED-freq returns to SPY,\nprior-period beta, first shown 14Jan2015
+H label
+R Portfolio: avg=2.2%, last=-1.3%
+R Benchmark60/40: avg=2.1%, last=-2.0%
+TABLE strategy_benchmark.legend 10 legend 2 1
+TITLE 156-span rolling holdings-weighted Beta to SPY (W-WED-freq),\n156-return warm-up, first shown 07Jan2015
+H label
+R Portfolio: avg=0.40, last=0.36
+R Benchmark60/40: avg=0.49, last=0.46
+TABLE strategy_benchmark.legend 11 legend 2 1
+TITLE Scatterplot of W-WED-freq returns vs SPY
+H label
+R Portfolio: y=+0.18X²+0.38X+0.00, R²=53%
+R Benchmark60/40: y=+0.24X²+0.47X+0.00, R²=67%
+TABLE strategy_benchmark.legend 12 legend 2 1
+TITLE Expanding history
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE strategy_benchmark.legend 13 legend 2 1
+TITLE 5-year rolling
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE strategy_benchmark.legend 14 legend 2 1
+TITLE Cumulative Active Attribution Effects
+H label
+R Allocation Total = -6%
+R Selection Total = 4%
+TABLE strategy_benchmark.legend 15 legend 3 1
+TITLE Total Cumulative Active Effects by Groups
+H label
+R Bonds = 4%
+R Commodities = -3%
+R Equities = -3%
+TABLE strategy_benchmark.legend 16 legend 4 1
+TITLE Cumulative Asset Class Allocation Effects
+H label
+R Bonds = 4%
+R Commodities = -3%
+R Equities = -8%
+R Total Sum = -6%
+TABLE strategy_benchmark.legend 17 legend 4 1
+TITLE Cumulative Instrument Selection Effects
+H label
+R Bonds = -0%
+R Commodities = 0%
+R Equities = 5%
+R Total Sum = 4%
+TABLE strategy_benchmark.legend 18 legend 2 1
+TITLE Bonds aggregated net exposures
+H label
+R Portfolio: avg=39.02%, min=0.00%, max=45.37%, last=43.28%
+R Benchmark60/40: avg=29.75%, min=0.00%, max=33.45%, last=30.79%
+TABLE strategy_benchmark.legend 19 legend 2 1
+TITLE Bonds cumulative P&L attribution
+H label
+R Portfolio: avg=3.27%, min=-6.85%, max=17.18%, last=7.85%
+R Benchmark60/40: avg=2.32%, min=-6.93%, max=14.51%, last=4.79%
+TABLE strategy_benchmark.legend 20 legend 2 1
+TITLE Commodities aggregated net exposures
+H label
+R Portfolio: avg=19.51%, min=0.00%, max=22.53%, last=22.25%
+R Benchmark60/40: avg=19.84%, min=0.00%, max=21.48%, last=20.91%
+TABLE strategy_benchmark.legend 21 legend 2 1
+TITLE Commodities cumulative P&L attribution
+H label
+R Portfolio: avg=2.73%, min=-2.13%, max=9.54%, last=4.00%
+R Benchmark60/40: avg=4.52%, min=-0.48%, max=11.28%, last=5.77%
+TABLE strategy_benchmark.legend 22 legend 2 1
+TITLE Equities aggregated net exposures
+H label
+R Portfolio: avg=38.15%, min=0.00%, max=44.83%, last=34.47%
+R Benchmark60/40: avg=49.65%, min=0.00%, max=53.37%, last=48.29%
+TABLE strategy_benchmark.legend 23 legend 2 1
+TITLE Equities cumulative P&L attribution
+H label
+R Portfolio: avg=8.33%, min=-9.48%, max=39.75%, last=30.15%
+R Benchmark60/40: avg=9.97%, min=-12.05%, max=44.61%, last=33.42%
+TABLE tre 1 table 3 12
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Max\nDD|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha|Turnover
+R SPY|5.37%|15.68%|0.35|-36%|-0.67|0.00%|0.00%|1.00|100%|1.00|
+R Portfolio|3.94%|8.30%|0.49|-21%|0.12|11.22%|1.79%|0.39|53%|0.32|24%
+R Benchmark60/40|4.08%|8.99%|0.47|-23%|-0.14|9.81%|1.42%|0.47|67%|0.38|34%
+TABLE tre.mpl 1 mpl 4 8
+TITLE 
+H  |Portfolio\nWeight Ave|Benchmark60/40\nWeight Ave|Portfolio\nReturn Total|Benchmark60/40\nReturn Total|Asset\nAllocation|Instrument\nSelection|Total\nActive
+R Bonds|39%|30%|6%|2%|4%|-0%|4%
+R Commodities|19%|20%|4%|6%|-3%|0%|-3%
+R Equities|38%|50%|37%|41%|-8%|5%|-3%
+R Total Sum|97%|99%|47%|49%|-6%|4%|-2%
+TABLE tre.mpl 2 mpl 6 8
+TITLE 
+H  |Portfolio\nWeight Ave|Benchmark60/40\nWeight Ave|Portfolio\nReturn Total|Benchmark60/40\nReturn Total|Asset\nAllocation|Instrument\nSelection|Total\nActive
+R Credit|10%|0%|2%|0%|0%|2%|2%
+R EM equities|9%|0%|13%|0%|0%|13%|13%
+R Gold|19%|20%|4%|6%|-3%|0%|-3%
+R Treasuries|29%|30%|4%|2%|2%|-0%|2%
+R US equities|29%|50%|24%|41%|-17%|0%|-17%
+R Total Sum|97%|99%|47%|49%|-18%|16%|-2%
+TABLE tre.legend 1 legend 3 1
+TITLE Cumulative performance with background colors using bear/normal/bull 
+H label
+R Portfolio: P.a. return=3.9%, Vol=8.3%, Sharpe (rf=0)=0.49
+R Benchmark60/40: P.a. return=4.1%, Vol=9.0%, Sharpe (rf=0)=0.47
+R SPY: P.a. return=5.4%, Vol=15.7%, Sharpe (rf=0)=0.35
+TABLE tre.legend 2 legend 3 1
+TITLE (A) Benchmark60/40
+H label
+R Bonds: avg=29.7%, last=30.0%
+R Commodities: avg=19.8%, last=20.0%
+R Equities: avg=49.6%, last=50.0%
+TABLE tre.legend 3 legend 3 1
+TITLE (B) Portfolio
+H label
+R Bonds: avg=39.0%, last=40.7%
+R Commodities: avg=19.5%, last=20.0%
+R Equities: avg=38.2%, last=40.0%
+TABLE tre.legend 4 legend 2 1
+TITLE (A) Weights by asset classes
+H label
+R (A) Benchmark60/40
+R (B) Portfolio
+TABLE tre.legend 5 legend 2 1
+TITLE (B) Weights by sub-asset classes
+H label
+R (A) Benchmark60/40
+R (B) Portfolio
+TABLE tre.legend 6 legend 2 1
+TITLE 
+H label
+R Portfolio: avg=7.96%, last=8.24%
+R Benchmark60/40: avg=8.63%, last=8.68%
+TABLE tre.legend 7 legend 3 1
+TITLE (A) Benchmark60/40
+H label
+R Bonds: avg=8.3%, last=17.4%
+R Commodities: avg=20.4%, last=27.2%
+R Equities: avg=71.3%, last=55.4%
+TABLE tre.legend 8 legend 3 1
+TITLE (B) Portfolio
+H label
+R Bonds: avg=18.0%, last=24.4%
+R Commodities: avg=24.2%, last=29.0%
+R Equities: avg=57.8%, last=46.6%
+TABLE tre.legend 9 legend 2 1
+TITLE (A) Risk contributions by asset classes
+H label
+R (A) Benchmark60/40
+R (B) Portfolio
+TABLE tre.legend 10 legend 2 1
+TITLE (B) Risk contributions by sub-asset classes
+H label
+R (A) Benchmark60/40
+R (B) Portfolio
+TABLE tre.legend 11 legend 2 1
+TITLE Active total return
+H label
+R Allocation Total: last=-6%
+R Selection Total: last=4%
+TABLE tre.legend 12 legend 4 1
+TITLE Grouped allocation return
+H label
+R Bonds: last=4%
+R Commodities: last=-3%
+R Equities: last=-8%
+R Total Sum: last=-6%
+TABLE tre.legend 13 legend 4 1
+TITLE Grouped selection return
+H label
+R Bonds: last=-0%
+R Commodities: last=0%
+R Equities: last=5%
+R Total Sum: last=4%
+TABLE tre.legend 14 legend 1 1
+TITLE Tracking Error
+H label
+R Tracking error: avg=2.03%, last=2.00%
+TABLE tre.legend 15 legend 4 1
+TITLE Asset Class Tracking Error
+H label
+R Total: avg=2.03%, last=2.00%
+R Bonds: avg=0.77%, last=0.88%
+R Commodities: avg=0.00%, last=0.01%
+R Equities: avg=2.21%, last=1.95%
+TABLE tre.legend 16 legend 2 1
+TITLE Ex-ante vs realised tracking error
+H label
+R Ex-ante TRE: avg=2.03%, last=nan%
+R Realised TRE (EWMA 36m): avg=2.15%, last=1.89%
+TABLE tre.legend 17 legend 2 1
+TITLE Ex-ante vs ex-post benchmark beta
+H label
+R Ex-ante beta: avg=0.89, last=nan
+R Ex-post beta (EWMA 36m): avg=0.90, last=0.95
+TABLE tre.legend 18 legend 1 1
+TITLE Annualised ex-post alpha (EWMA 36m)
+H label
+R Ex-post alpha (EWMA 36m, annualised): avg=1.34%, last=0.64%
+TABLE tre.legend 19 legend 2 1
+TITLE 260-period rolling B-freq Two-sided Turnover
+H label
+R Portfolio: avg=24%, last=31%
+R Benchmark60/40: avg=33%, last=37%
+TABLE tre.legend 20 legend 3 1
+TITLE 260-period rolling B-freq Two-sided Turnover
+H label
+R Bonds: avg=9.4%, last=13.0%
+R Commodities: avg=4.2%, last=2.5%
+R Equities: avg=10.6%, last=15.5%
+TABLE tre.legend 21 legend 2 1
+TITLE (A) Monthly Returns
+H label
+R Portfolio
+R Benchmark60/40
+TABLE tre.legend 22 legend 2 1
+TITLE (B) Quarterly Returns
+H label
+R Portfolio
+R Benchmark60/40
+TABLE tre.legend 23 legend 2 1
+TITLE (C) Annual Returns
+H label
+R Portfolio
+R Benchmark60/40
+TABLE tre.df 1 df 12 3
+TITLE tre_ex_ante_vs_ex_post
+H column|date|value
+R Ex-ante TRE|2015-04-01|0.0164516022
+R Ex-ante TRE|2017-01-04|0.0215902160
+R Ex-ante TRE|2019-01-02|0.0208417472
+R Ex-ante TRE|2020-09-30|0.0183113307
+R Ex-ante TRE|2022-10-05|0.0216236523
+R Ex-ante TRE|2024-10-02|0.0200324312
+R Realised TRE (EWMA 36m)|2018-02-28|0.0234399918
+R Realised TRE (EWMA 36m)|2019-06-30|0.0217075764
+R Realised TRE (EWMA 36m)|2020-10-31|0.0230482745
+R Realised TRE (EWMA 36m)|2022-03-31|0.0198610060
+R Realised TRE (EWMA 36m)|2023-07-31|0.0202360894
+R Realised TRE (EWMA 36m)|2024-12-31|0.0188585606
+TABLE tre.df 2 df 12 3
+TITLE benchmark_beta_time_series
+H column|date|value
+R Ex-ante beta|2015-04-01|0.7843410824
+R Ex-ante beta|2017-01-04|0.8733324919
+R Ex-ante beta|2019-01-02|0.9206254950
+R Ex-ante beta|2020-09-30|0.9408224948
+R Ex-ante beta|2022-10-05|0.8747257498
+R Ex-ante beta|2024-10-02|0.9244765733
+R Ex-post beta (EWMA 36m)|2015-02-28|1.0000000000
+R Ex-post beta (EWMA 36m)|2017-01-31|0.8490027630
+R Ex-post beta (EWMA 36m)|2019-01-31|0.9213996040
+R Ex-post beta (EWMA 36m)|2020-12-31|0.9435546197
+R Ex-post beta (EWMA 36m)|2022-12-31|0.9369382767
+R Ex-post beta (EWMA 36m)|2024-12-31|0.9490760637
+TABLE tre.df 3 df 12 3
+TITLE ex_anti_vols
+H column|date|value
+R Portfolio|2015-04-01|0.0478075975
+R Portfolio|2017-01-04|0.0770771496
+R Portfolio|2019-01-02|0.0907809537
+R Portfolio|2020-09-30|0.0754519957
+R Portfolio|2022-10-05|0.0794719060
+R Portfolio|2024-10-02|0.0824373077
+R Benchmark60/40|2015-04-01|0.0595241425
+R Benchmark60/40|2017-01-04|0.0856286775
+R Benchmark60/40|2019-01-02|0.0963327193
+R Benchmark60/40|2020-09-30|0.0779546949
+R Benchmark60/40|2022-10-05|0.0883363393
+R Benchmark60/40|2024-10-02|0.0867891066
+TABLE tre.df 4 df 24 3
+TITLE ac_tracking_error
+H column|date|value
+R Total|2015-04-01|0.0164516022
+R Total|2017-01-04|0.0215902160
+R Total|2019-01-02|0.0208417472
+R Total|2020-09-30|0.0183113307
+R Total|2022-10-05|0.0216236523
+R Total|2024-10-02|0.0200324312
+R Bonds|2015-04-01|0.0038819148
+R Bonds|2017-01-04|0.0080606032
+R Bonds|2019-01-02|0.0078455923
+R Bonds|2020-09-30|0.0082521367
+R Bonds|2022-10-05|0.0073920393
+R Bonds|2024-10-02|0.0088258496
+R Commodities|2015-04-01|0.0000093390
+R Commodities|2017-01-04|0.0000151819
+R Commodities|2019-01-02|0.0000461879
+R Commodities|2020-09-30|0.0000000000
+R Commodities|2022-10-05|0.0000192173
+R Commodities|2024-10-02|0.0000506880
+R Equities|2015-04-01|0.0184385329
+R Equities|2017-01-04|0.0236624390
+R Equities|2019-01-02|0.0225880349
+R Equities|2020-09-30|0.0193035700
+R Equities|2022-10-05|0.0239723778
+R Equities|2024-10-02|0.0195132103
+TABLE tre.df 5 df 6 3
+TITLE ex_post_alpha_time_series
+H column|date|value
+R Ex-post alpha (EWMA 36m, annualised)|2015-02-28|0.0827845328
+R Ex-post alpha (EWMA 36m, annualised)|2017-01-31|0.0236372998
+R Ex-post alpha (EWMA 36m, annualised)|2019-01-31|0.0030328652
+R Ex-post alpha (EWMA 36m, annualised)|2020-12-31|0.0089673936
+R Ex-post alpha (EWMA 36m, annualised)|2022-12-31|0.0040813957
+R Ex-post alpha (EWMA 36m, annualised)|2024-12-31|0.0063836226
+TABLE multi_portfolio 1 table 4 14
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|Total\nreturn|P.a.\nreturn|An. vol|Sharpe\n(rf=0)|Excess\nSharpe|Max\nDD|Max DD\n/Vol|Skew|Ex-post\nTRE|An\nAlpha|Beta|R2|p-Alpha
+R SPY|69%|5.4%|15.7%|0.35|0.21|-35%|-2.2|0.28|0.0%|0.0%|1.00|100%|1.00
+R Portfolio|47%|3.9%|8.3%|0.49|0.24|-21%|-2.5|0.08|11.2%|0.5%|0.39|53%|0.76
+R Benchmark60/40|49%|4.1%|9.0%|0.47|0.23|-22%|-2.4|0.19|9.8%|0.3%|0.47|67%|0.83
+R EqualWeight|50%|4.2%|9.1%|0.48|0.25|-21%|-2.3|0.13|10.6%|0.6%|0.44|58%|0.73
+TABLE multi_portfolio 2 heatmap 3 12
+TITLE YE returns
+H |Dec-15|Dec-16|Dec-17|Dec-18|Dec-19|Dec-20|Dec-21|Dec-22|Dec-23|Dec-24|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|47%
+R Benchmark60/40|1%|8%|-8%|-4%|-1%|15%|39%|-0%|4%|-6%|49%
+R EqualWeight|-2%|9%|-7%|-4%|1%|13%|45%|-4%|3%|-2%|50%
+TABLE multi_portfolio 3 heatmap 3 4
+TITLE Correlation of W-WED-freq returns
+H |Portfolio|Benchmark60/40|EqualWeight
+R Portfolio|100%|96%|97%
+R Benchmark60/40|96%|100%|92%
+R EqualWeight|97%|92%|100%
+TABLE multi_portfolio.summary 1 summary 12 8
+TITLE family_size=12 status=unavailable
+H Portfolio|Metric|Window|Sample|Estimate [95% CI]|p raw / Holm|Alternate CI|Alternate p
+R 1: Benchmark60/40|sharpe|Full history|Jan2015-Dec2024; N=520; L=5|-0.00 [-0.16, 0.16]|p: 0.984 / N/A||
+R 1: Benchmark60/40|sharpe|Recent 5 years|Jan2020-Dec2024; N=261; L=4|-0.04 [-0.24, 0.16]|p: 0.671 / N/A||
+R 1: Benchmark60/40|sharpe|Recent 3 years|Dec2021-Dec2024; N=157; L=4|0.03 [-0.22, 0.28]|p: 0.830 / N/A||
+R 1: Benchmark60/40|alpha|Full history|Jan2015-Nov2024; N=300; L=N/A|N/A|p: N/A / N/A|N/A|N/A
+R 1: Benchmark60/40|alpha|Recent 5 years|Jan2020-Nov2024; N=254; L=4|-0.5% [-2.2%, 1.1%]|p: 0.524 / N/A|[-2.2%, 1.1%]|0.524
+R 1: Benchmark60/40|alpha|Recent 3 years|Dec2021-Nov2024; N=150; L=4|0.1% [-2.0%, 2.2%]|p: 0.918 / N/A|[-2.0%, 2.2%]|0.918
+R 2: EqualWeight|sharpe|Full history|Jan2015-Dec2024; N=520; L=5|0.01 [-0.13, 0.15]|p: 0.846 / N/A||
+R 2: EqualWeight|sharpe|Recent 5 years|Jan2020-Dec2024; N=261; L=4|-0.08 [-0.27, 0.12]|p: 0.450 / N/A||
+R 2: EqualWeight|sharpe|Recent 3 years|Dec2021-Dec2024; N=157; L=4|-0.04 [-0.31, 0.22]|p: 0.745 / N/A||
+R 2: EqualWeight|alpha|Full history|Mar2019-Nov2024; N=296; L=5|-0.2% [-1.8%, 1.4%]|p: 0.788 / N/A|[-1.8%, 1.3%]|0.785
+R 2: EqualWeight|alpha|Recent 5 years|Jan2020-Nov2024; N=254; L=4|-0.5% [-2.2%, 1.3%]|p: 0.601 / N/A|[-2.1%, 1.2%]|0.594
+R 2: EqualWeight|alpha|Recent 3 years|Dec2021-Nov2024; N=150; L=4|-0.4% [-2.7%, 2.0%]|p: 0.759 / N/A|[-2.7%, 1.9%]|0.754
+TABLE multi_portfolio.legend 1 legend 3 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R Portfolio: P.a.=3.9%, Vol=8.3%, Sharpe(rf=0)=0.49, ExSharpe=0.24
+R Benchmark60/40: P.a.=4.1%, Vol=9.0%, Sharpe(rf=0)=0.47, ExSharpe=0.23
+R EqualWeight: P.a.=4.2%, Vol=9.1%, Sharpe(rf=0)=0.48, ExSharpe=0.25
+TABLE multi_portfolio.legend 2 legend 3 1
+TITLE Running Drawdowns (B-freq)
+H label
+R Portfolio, max dd=-21%, last=-11%
+R Benchmark60/40, max dd=-23%, last=-12%
+R EqualWeight, max dd=-21%, last=-12%
+TABLE multi_portfolio.legend 3 legend 3 1
+TITLE Rolling time under water (B-freq)
+H label
+R Portfolio, max=1,503, last=118
+R Benchmark60/40, max=1,530, last=118
+R EqualWeight, max=1,520, last=118
+TABLE multi_portfolio.legend 4 legend 3 1
+TITLE Rolling Sharpe with W-WED-freq and roll_period=156
+H label
+R Portfolio: avg=0.66, last=-0.02
+R Benchmark60/40: avg=0.61, last=-0.01
+R EqualWeight: avg=0.60, last=-0.08
+TABLE multi_portfolio.legend 5 legend 3 1
+TITLE Portfolio net exposures (W-WED-freq)
+H label
+R Portfolio: avg=97%, last=101%
+R Benchmark60/40: avg=99%, last=100%
+R EqualWeight: avg=98%, last=102%
+TABLE multi_portfolio.legend 6 legend 3 1
+TITLE 52-period rolling W-WED-freq Two-sided Turnover
+H label
+R Portfolio: avg=24%, last=31%
+R Benchmark60/40: avg=33%, last=37%
+R EqualWeight: avg=70%, last=66%
+TABLE multi_portfolio.legend 7 legend 3 1
+TITLE 52-period rolling W-WED-freq Costs %
+H label
+R Portfolio: avg=0.00%, last=0.00%
+R Benchmark60/40: avg=0.00%, last=0.00%
+R EqualWeight: avg=0.00%, last=0.00%
+TABLE multi_portfolio.legend 8 legend 3 1
+TITLE Sharpe in SPY Bear/Normal/Bull QE-freq regimes
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE multi_portfolio.legend 9 legend 3 1
+TITLE Scatterplot of W-WED-freq returns vs SPY
+H label
+R Portfolio: y=+0.18X²+0.38X+0.00, R²=53%
+R Benchmark60/40: y=+0.24X²+0.47X+0.00, R²=67%
+R EqualWeight: y=+0.05X²+0.44X+0.00, R²=58%
+TABLE multi_portfolio.legend 10 legend 3 1
+TITLE 156-span rolling holdings-weighted Beta to SPY (W-WED-freq),\n156-return warm-up, first shown 07Jan2015
+H label
+R Portfolio: avg=0.40, last=0.36
+R Benchmark60/40: avg=0.49, last=0.46
+R EqualWeight: avg=0.45, last=0.49
+TABLE multi_portfolio_grouped 1 table 4 11
+TITLE RA performance table for W-WED-freq returns with beta to SPY: 02Jan2015 - 31Dec2024
+H Asset|P.a. return|Vol|Sharpe (rf=0)|Max DD|Skewness|Ex-post TRE|An Alpha|Beta|R2|p-Alpha
+R SPY|5.4%|15.7%|0.35|-36%|-0.67|0.0%|0.0%|1.00|100%|1.00
+R Portfolio|3.9%|8.3%|0.49|-21%|0.12|11.2%|1.8%|0.39|53%|0.32
+R Benchmark60/40|4.1%|9.0%|0.47|-23%|-0.14|9.8%|1.4%|0.47|67%|0.38
+R EqualWeight|4.2%|9.1%|0.48|-21%|0.03|10.6%|1.8%|0.44|58%|0.34
+TABLE multi_portfolio_grouped 2 heatmap 3 12
+TITLE YE returns
+H |2015|2016|2017|2018|2019|2020|2021|2022|2023|2024|Total
+R Portfolio|-3%|9%|-7%|-5%|1%|16%|39%|-1%|3%|-4%|47%
+R Benchmark60/40|1%|8%|-8%|-4%|-1%|15%|39%|-0%|4%|-6%|49%
+R EqualWeight|-2%|9%|-7%|-4%|1%|13%|45%|-4%|3%|-2%|50%
+TABLE multi_portfolio_grouped 3 heatmap 3 4
+TITLE Correlation of W-WED-freq returns
+H |Portfolio|Benchmark60/40|EqualWeight
+R Portfolio|100%|96%|97%
+R Benchmark60/40|96%|100%|92%
+R EqualWeight|97%|92%|100%
+TABLE multi_portfolio_grouped.summary 1 summary 12 8
+TITLE family_size=12 status=unavailable
+H Portfolio|Metric|Window|Sample|Estimate [95% CI]|p raw / Holm|Alternate CI|Alternate p
+R 1: Benchmark60/40|sharpe|Full history|Jan2015-Dec2024; N=520; L=5|-0.02 [-0.18, 0.14]|p: 0.802 / N/A||
+R 1: Benchmark60/40|sharpe|Recent 5 years|Jan2020-Dec2024; N=261; L=4|-0.06 [-0.26, 0.15]|p: 0.584 / N/A||
+R 1: Benchmark60/40|sharpe|Recent 3 years|Dec2021-Dec2024; N=157; L=4|0.01 [-0.24, 0.26]|p: 0.927 / N/A||
+R 1: Benchmark60/40|alpha|Full history|Jan2015-Nov2024; N=2323; L=N/A|N/A|p: N/A / N/A|N/A|N/A
+R 1: Benchmark60/40|alpha|Recent 5 years|Jan2020-Nov2024; N=1266; L=7|-0.8% [-2.3%, 0.8%]|p: 0.326 / N/A|[-2.3%, 0.8%]|0.324
+R 1: Benchmark60/40|alpha|Recent 3 years|Jan2022-Nov2024; N=743; L=6|-0.0% [-1.9%, 1.9%]|p: 0.999 / N/A|[-1.9%, 1.9%]|0.999
+R 2: EqualWeight|sharpe|Full history|Jan2015-Dec2024; N=520; L=5|-0.01 [-0.15, 0.13]|p: 0.921 / N/A||
+R 2: EqualWeight|sharpe|Recent 5 years|Jan2020-Dec2024; N=261; L=4|-0.10 [-0.29, 0.10]|p: 0.344 / N/A||
+R 2: EqualWeight|sharpe|Recent 3 years|Dec2021-Dec2024; N=157; L=4|-0.06 [-0.33, 0.20]|p: 0.637 / N/A||
+R 2: EqualWeight|alpha|Full history|Jan2016-Nov2024; N=2302; L=N/A|N/A|p: N/A / N/A|N/A|N/A
+R 2: EqualWeight|alpha|Recent 5 years|Jan2020-Nov2024; N=1266; L=7|-0.4% [-2.1%, 1.4%]|p: 0.675 / N/A|[-2.1%, 1.3%]|0.674
+R 2: EqualWeight|alpha|Recent 3 years|Jan2022-Nov2024; N=743; L=6|-0.4% [-2.7%, 1.9%]|p: 0.761 / N/A|[-2.6%, 1.9%]|0.759
+TABLE multi_portfolio_grouped.mpl 1 mpl 3 4
+TITLE 
+H Sample|ΔSharpe|HAC 95% CI|p (2-sided)
+R Full history\nJan2015–Dec2024\nN=520; L=5|-0.02|[-0.18, 0.14]|0.802
+R Recent 5 years\nJan2020–Dec2024\nN=261; L=4|-0.06|[-0.26, 0.15]|0.584
+R Recent 3 years\nDec2021–Dec2024\nN=157; L=4|0.01|[-0.24, 0.26]|0.927
+TABLE multi_portfolio_grouped.mpl 2 mpl 3 4
+TITLE 
+H Sample|ΔAlpha¹|HAC 95% CI|p (2-sided)
+R Full eligible history\nJan2015–Nov2024\nN=2323/2568; L=—|—|B: —\nPW: —|B: N/A\nPW: N/A
+R Recent 5 years\nJan2020–Nov2024\nN=1266; L=7|-0.8%|B: [-2.3%, 0.8%]\nPW: [-2.3%, 0.8%]|B: 0.326\nPW: 0.324
+R Recent 3 years\nJan2022–Nov2024\nN=743; L=6|-0.0%|B: [-1.9%, 1.9%]\nPW: [-1.9%, 1.9%]|B: 0.999\nPW: 0.999
+TABLE multi_portfolio_grouped.mpl 3 mpl 3 4
+TITLE 
+H Sample|ΔSharpe|HAC 95% CI|p (2-sided)
+R Full history\nJan2015–Dec2024\nN=520; L=5|-0.01|[-0.15, 0.13]|0.921
+R Recent 5 years\nJan2020–Dec2024\nN=261; L=4|-0.10|[-0.29, 0.10]|0.344
+R Recent 3 years\nDec2021–Dec2024\nN=157; L=4|-0.06|[-0.33, 0.20]|0.637
+TABLE multi_portfolio_grouped.mpl 4 mpl 3 4
+TITLE 
+H Sample|ΔAlpha¹|HAC 95% CI|p (2-sided)
+R Full eligible history\nJan2016–Nov2024\nN=2302/2307; L=—|—|B: —\nPW: —|B: N/A\nPW: N/A
+R Recent 5 years\nJan2020–Nov2024\nN=1266; L=7|-0.4%|B: [-2.1%, 1.4%]\nPW: [-2.1%, 1.3%]|B: 0.675\nPW: 0.674
+R Recent 3 years\nJan2022–Nov2024\nN=743; L=6|-0.4%|B: [-2.7%, 1.9%]\nPW: [-2.6%, 1.9%]|B: 0.761\nPW: 0.759
+TABLE multi_portfolio_grouped.text 1 text 21 1
+TITLE Holdings alpha coverage audit\nStrategy: Benchmark60/40
+H line
+R Benchmark: SPY; grid B; beta span/warm-up 260.
+R Actual signed holdings weight betas; exposure chart uses absolute NAV weights.
+R Own eligible beta first; mapped proxy second; bounded missing-beta dust last.
+R Dust caps: 0.01 bp per instrument; 0.1 bp gross total.
+R Eligible alpha returns: 2362/2607; strict comparator: 2362/2607.
+R Direct exposure: mean 8995 bp; max 1e+04 bp; 2346 dates >0.
+R Proxy exposure: mean 0 bp; max 0 bp; 0 dates >0.
+R Omitted exposure: mean 0 bp; max 0 bp; 0 dates >0.
+R Uncovered exposure: mean 924.4 bp; max 1e+04 bp; 245 dates >0.
+R Unknown opening weights: 0 dates; their exposure is unknown, not zero.
+R Explicit instrument -> proxy mappings (no automatic selection):
+R   EEM -> SPY
+R Excluded alpha return dates (coverage or nonfinite realised returns):
+R   03Feb2015 - 04Jan2016 (240 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R Joint marginal-alpha exclusions (either portfolio or realised input):
+R   03Feb2015 - 04Jan2016 (240 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R   07Nov2024 - 31Dec2024 (39 dates)
+TABLE multi_portfolio_grouped.text 2 text 22 1
+TITLE Holdings alpha coverage audit\nComparison: Portfolio
+H line
+R Benchmark: SPY; grid B; beta span/warm-up 260.
+R Actual signed holdings weight betas; exposure chart uses absolute NAV weights.
+R Own eligible beta first; mapped proxy second; bounded missing-beta dust last.
+R Dust caps: 0.01 bp per instrument; 0.1 bp gross total.
+R Eligible alpha returns: 2364/2607; strict comparator: 2130/2607.
+R Direct exposure: mean 8865 bp; max 1e+04 bp; 2346 dates >0.
+R Proxy exposure: mean 90.79 bp; max 1128 bp; 237 dates >0.
+R Omitted exposure: mean 0 bp; max 0 bp; 0 dates >0.
+R Uncovered exposure: mean 706.6 bp; max 9028 bp; 243 dates >0.
+R Unknown opening weights: 0 dates; their exposure is unknown, not zero.
+R Explicit instrument -> proxy mappings (no automatic selection):
+R   EEM -> SPY
+R Excluded alpha return dates (coverage or nonfinite realised returns):
+R   01Apr2015 - 04Jan2016 (199 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R   07Nov2024 - 31Dec2024 (39 dates)
+R Joint marginal-alpha exclusions (either portfolio or realised input):
+R   03Feb2015 - 04Jan2016 (240 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R   07Nov2024 - 31Dec2024 (39 dates)
+TABLE multi_portfolio_grouped.text 3 text 22 1
+TITLE Holdings alpha coverage audit\nStrategy: EqualWeight
+H line
+R Benchmark: SPY; grid B; beta span/warm-up 260.
+R Actual signed holdings weight betas; exposure chart uses absolute NAV weights.
+R Own eligible beta first; mapped proxy second; bounded missing-beta dust last.
+R Dust caps: 0.01 bp per instrument; 0.1 bp gross total.
+R Eligible alpha returns: 2302/2607; strict comparator: 2044/2607.
+R Direct exposure: mean 8735 bp; max 1e+04 bp; 2346 dates >0.
+R Proxy exposure: mean 200.1 bp; max 2105 bp; 261 dates >0.
+R Omitted exposure: mean 0 bp; max 0 bp; 0 dates >0.
+R Uncovered exposure: mean 836.4 bp; max 8031 bp; 305 dates >0.
+R Unknown opening weights: 0 dates; their exposure is unknown, not zero.
+R Explicit instrument -> proxy mappings (no automatic selection):
+R   EEM -> SPY
+R Excluded alpha return dates (coverage or nonfinite realised returns):
+R   05Jan2015 - 04Jan2016 (261 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R   07Nov2024 - 31Dec2024 (39 dates)
+R Joint marginal-alpha exclusions (either portfolio or realised input):
+R   05Jan2015 - 04Jan2016 (261 dates)
+R   05Dec2016 - 07Dec2016 (3 dates)
+R   12Aug2019 - 13Aug2019 (2 dates)
+R   07Nov2024 - 31Dec2024 (39 dates)
+TABLE multi_portfolio_grouped.legend 1 legend 3 1
+TITLE Cumulative performance (W-WED-freq stats) with bear/normal/bull regimes of SPY QE-returns
+H label
+R Portfolio: P.a. return=3.9%, Vol=8.3%, Sharpe (rf=0)=0.49
+R Benchmark60/40: P.a. return=4.1%, Vol=9.0%, Sharpe (rf=0)=0.47
+R EqualWeight: P.a. return=4.2%, Vol=9.1%, Sharpe (rf=0)=0.48
+TABLE multi_portfolio_grouped.legend 2 legend 3 1
+TITLE Running Drawdowns (B-freq)
+H label
+R Portfolio, max dd=-21%, last=-11%
+R Benchmark60/40, max dd=-23%, last=-12%
+R EqualWeight, max dd=-21%, last=-12%
+TABLE multi_portfolio_grouped.legend 3 legend 3 1
+TITLE Rolling time under water (B-freq)
+H label
+R Portfolio, max=1,503, last=118
+R Benchmark60/40, max=1,530, last=118
+R EqualWeight, max=1,520, last=118
+TABLE multi_portfolio_grouped.legend 4 legend 3 1
+TITLE Rolling Sharpe with B-freq and roll_period=260
+H label
+R Portfolio: avg=0.59, last=-0.51
+R Benchmark60/40: avg=0.56, last=-0.65
+R EqualWeight: avg=0.55, last=-0.24
+TABLE multi_portfolio_grouped.legend 5 legend 3 1
+TITLE Portfolio net exposures (W-WED-freq)
+H label
+R Portfolio: avg=97%, last=101%
+R Benchmark60/40: avg=99%, last=100%
+R EqualWeight: avg=98%, last=102%
+TABLE multi_portfolio_grouped.legend 6 legend 3 1
+TITLE 260-period rolling B-freq Two-sided Turnover
+H label
+R Portfolio: avg=24%, last=31%
+R Benchmark60/40: avg=33%, last=37%
+R EqualWeight: avg=70%, last=66%
+TABLE multi_portfolio_grouped.legend 7 legend 3 1
+TITLE 260-period rolling B-freq Costs %
+H label
+R Portfolio: avg=0.00%, last=0.00%
+R Benchmark60/40: avg=0.00%, last=0.00%
+R EqualWeight: avg=0.00%, last=0.00%
+TABLE multi_portfolio_grouped.legend 8 legend 3 1
+TITLE Sharpe in SPY Bear/Normal/Bull QE-freq regimes
+H label
+R Bull-Sharpe
+R Normal-Sharpe
+R Bear-Sharpe
+TABLE multi_portfolio_grouped.legend 9 legend 3 1
+TITLE Scatterplot of W-WED-freq returns vs SPY
+H label
+R Portfolio: y=+0.18X²+0.38X+0.00, R²=53%
+R Benchmark60/40: y=+0.24X²+0.47X+0.00, R²=67%
+R EqualWeight: y=+0.05X²+0.44X+0.00, R²=58%
+TABLE multi_portfolio_grouped.legend 10 legend 3 1
+TITLE 260-span rolling holdings-weighted Beta to SPY (B-freq),\n260-return warm-up, first shown 02Jan2015
+H label
+R Portfolio: avg=0.37, last=0.42
+R Benchmark60/40: avg=0.46, last=0.49
+R EqualWeight: avg=0.41, last=0.48
+TABLE multi_portfolio_grouped.legend 11 legend 2 1
+TITLE Expanding history
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE multi_portfolio_grouped.legend 12 legend 2 1
+TITLE 5-year rolling
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE multi_portfolio_grouped.legend 13 legend 2 1
+TITLE Expanding history
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE multi_portfolio_grouped.legend 14 legend 2 1
+TITLE 5-year rolling
+H label
+R HAC 95% CI
+R Sharpe difference
+TABLE multi_portfolio_grouped.legend 15 legend 4 1
+TITLE 
+H label
+R direct
+R proxy
+R omitted
+R uncovered
+TABLE multi_portfolio_grouped.legend 16 legend 4 1
+TITLE 
+H label
+R direct
+R proxy
+R omitted
+R uncovered
+TABLE multi_portfolio_grouped.legend 17 legend 4 1
+TITLE 
+H label
+R direct
+R proxy
+R omitted
+R uncovered
+TABLE multi_portfolio_grouped.legend 18 legend 3 1
+TITLE Exposure by Bonds
+H label
+R Portfolio: avg=39.03%, min=0.00%, max=45.37%, last=40.71%
+R Benchmark60/40: avg=29.75%, min=0.00%, max=33.45%, last=30.00%
+R EqualWeight: avg=40.00%, min=38.40%, max=41.60%, last=41.60%
+TABLE multi_portfolio_grouped.legend 19 legend 3 1
+TITLE Cumulative P&L by Bonds
+H label
+R Portfolio: last=7.85%
+R Benchmark60/40: last=4.79%
+R EqualWeight: last=7.52%
+TABLE multi_portfolio_grouped.legend 20 legend 3 1
+TITLE Exposure by Commodities
+H label
+R Portfolio: avg=19.51%, min=0.00%, max=22.53%, last=20.00%
+R Benchmark60/40: avg=19.84%, min=0.00%, max=21.48%, last=20.00%
+R EqualWeight: avg=20.00%, min=18.98%, max=20.72%, last=20.21%
+TABLE multi_portfolio_grouped.legend 21 legend 3 1
+TITLE Cumulative P&L by Commodities
+H label
+R Portfolio: last=4.00%
+R Benchmark60/40: last=5.77%
+R EqualWeight: last=4.90%
+TABLE multi_portfolio_grouped.legend 22 legend 3 1
+TITLE Exposure by Equities
+H label
+R Portfolio: avg=38.16%, min=0.00%, max=44.83%, last=40.00%
+R Benchmark60/40: avg=49.65%, min=0.00%, max=53.37%, last=50.00%
+R EqualWeight: avg=37.72%, min=19.35%, max=42.10%, last=40.04%
+TABLE multi_portfolio_grouped.legend 23 legend 3 1
+TITLE Cumulative P&L by Equities
+H label
+R Portfolio: last=30.15%
+R Benchmark60/40: last=33.42%
+R EqualWeight: last=32.23%
+TABLE pybloqs.xy 1 xy 6 5
+TITLE sensitivity
+H Strategy|group|gamma|Ex Sharpe|Max DD
+R Eq gamma=0.25|Eq|0.25|0.2566|-0.2213
+R Eq gamma=0.5|Eq|0.5|0.2552|-0.2266
+R Eq gamma=1.0|Eq|1|0.2387|-0.2379
+R Bd gamma=0.25|Bd|0.25|0.2382|-0.2009
+R Bd gamma=0.5|Bd|0.5|0.2084|-0.1859
+R Bd gamma=1.0|Bd|1|0.0959|-0.1561
+TABLE pybloqs.legend 1 legend 3 1
+TITLE Sharpe
+H label
+R Full sample:  y=-0.09X²+0.00X+0.25, R²=39%
+R Eq: y=-0.04X²+0.02X+0.25, R²=100%
+R Bd: y=-0.14X²-0.01X+0.25, R²=100%
+TABLE pybloqs.legend 2 legend 3 1
+TITLE Max DD
+H label
+R Full sample:  y=-0.00X²+0.02X-0.22, R²=4%
+R Eq: y=-0.00X²-0.02X-0.22, R²=100%
+R Bd: y=-0.00X²+0.06X-0.22, R²=100%

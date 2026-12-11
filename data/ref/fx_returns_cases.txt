@@ -1,0 +1,16 @@
+lt_simple 1 ME
+lt_log_qe 1 QE
+le_simple 1 ME
+le_crs 1 ME
+le_log_lag0 1 ME
+le_monthly_wfri 1 W-FRI
+rt_h0 1 ME
+rt_h05_log 1 ME
+rt_hassets_chf 1 ME
+re_hpanel 1 ME
+re_crs_eur 1 QE
+re_log_monthly 1 ME
+let_usd 1 ME
+rt_freqs 3 ME QE W-FRI
+rt_norm 1 ME
+le_norm_fixed 1 ME

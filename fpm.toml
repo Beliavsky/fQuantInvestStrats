@@ -1,0 +1,21 @@
+name = "fqis"
+version = "0.1.0"
+license = "MIT"
+author = "Artur Sepp (Python qis); Fortran translation by Beliavsky"
+maintainer = "Beliavsky"
+copyright = "Copyright 2024 Artur Sepp (qis); 2026 Beliavsky (Fortran translation)"
+description = "Fortran translation of qis (QuantInvestStrats): performance analytics, portfolio backtesting and risk analysis"
+
+[build]
+auto-executables = false
+auto-examples = true
+auto-tests = true
+external-modules = []
+
+[library]
+source-dir = "src"
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"

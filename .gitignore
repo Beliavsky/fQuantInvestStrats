@@ -1,0 +1,11 @@
+build/
+build_*/
+*.o
+*.mod
+*.exe
+__pycache__/
+*.svg
+storage_out/
+factsheets_out/
+/*.html
+/*.pdf

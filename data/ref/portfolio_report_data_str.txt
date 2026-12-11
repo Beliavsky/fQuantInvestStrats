@@ -1,0 +1,208 @@
+gnav_Pf	Bonds	Commodities	Equities
+gnavt_Pf	Portfolio	Bonds	Commodities	Equities
+tgnav_Pf	Portfolio	Bonds	Commodities	Equities
+gnav_Py	Bonds	Commodities	Equities
+gnavt_Py	Portfolio	Bonds	Commodities	Equities
+tgnav_Py	Portfolio	Bonds	Commodities	Equities
+gnavc_Gy	Portfolio	Credit	EM equities	Gold	Treasuries	US equities
+lsw_Gf_groups	Bonds	Commodities	Equities
+lsw_Gf_agg1	Total	Net Long	Net Short
+lsw_Gf_inst1	TLT	HYG
+lsw_Gf_agg2	Total	Net Long	Net Short
+lsw_Gf_inst2	GLD
+lsw_Gf_agg3	Total	Net Long	Net Short
+lsw_Gf_inst3	SPY	EEM
+lsw_Gy_groups	Total	Bonds	Commodities	Equities
+lsw_Gy_agg1	Total	Net Long	Net Short
+lsw_Gy_inst1	SPY	TLT	GLD	HYG	EEM
+lsw_Gy_agg2	Total	Net Long	Net Short
+lsw_Gy_inst2	TLT	HYG
+lsw_Gy_agg3	Total	Net Long	Net Short
+lsw_Gy_inst3	GLD
+lsw_Gy_agg4	Total	Net Long	Net Short
+lsw_Gy_inst4	SPY	EEM
+lsw_Pf_groups	Total	Bonds	Commodities	Equities
+lsw_Pf_agg1	Total	Net Long	Net Short
+lsw_Pf_inst1	SPY	TLT	GLD	HYG	EEM
+lsw_Pf_agg2	Total	Net Long	Net Short
+lsw_Pf_inst2	TLT	HYG
+lsw_Pf_agg3	Total	Net Long	Net Short
+lsw_Pf_inst3	GLD
+lsw_Pf_agg4	Total	Net Long	Net Short
+lsw_Pf_inst4	SPY	EEM
+cpnl_Pf_groups	Bonds	Commodities	Equities
+cpnl_Pf_agg1	Total	Net Long	Net Short
+cpnl_Pf_inst1	TLT	HYG
+cpnl_Pf_agg2	Total	Net Long	Net Short
+cpnl_Pf_inst2	GLD
+cpnl_Pf_agg3	Total	Net Long	Net Short
+cpnl_Pf_inst3	SPY	EEM
+cpnl_Gy_groups	Bonds	Commodities	Equities
+cpnl_Gy_agg1	Total	Net Long	Net Short
+cpnl_Gy_inst1	TLT	HYG
+cpnl_Gy_agg2	Total	Net Long	Net Short
+cpnl_Gy_inst2	GLD
+cpnl_Gy_agg3	Total	Net Long	Net Short
+cpnl_Gy_inst3	SPY	EEM
+var_Gf_i	Total	Bonds	Commodities	Equities
+ivar_Gf_i	SPY	TLT	GLD	HYG	EEM
+cvar_Gf_i_last	Total	Bonds	Commodities	Equities
+cvar_Gf_i_max	Total	Bonds	Commodities	Equities
+cvar_Gf_i_avg	Total	Bonds	Commodities	Equities
+cvar_Gf_inst_last	SPY	TLT	GLD	HYG	EEM
+cvar_Gf_inst_max	SPY	TLT	GLD	HYG	EEM
+vstack_Gf_i	Bonds	Commodities	Equities
+vstacki_Gf	SPY	TLT	GLD	HYG	EEM
+var_Gf_c	Total	Bonds	Commodities	Equities
+cvar_Gf_c_last	Total	Bonds	Commodities	Equities
+cvar_Gf_c_max	Total	Bonds	Commodities	Equities
+cvar_Gf_c_avg	Total	Bonds	Commodities	Equities
+vstack_Gf_c	Bonds	Commodities	Equities
+var_Gy_i	Total	Bonds	Commodities	Equities
+ivar_Gy_i	SPY	TLT	GLD	HYG	EEM
+cvar_Gy_i_last	Total	Bonds	Commodities	Equities
+cvar_Gy_i_max	Total	Bonds	Commodities	Equities
+cvar_Gy_i_avg	Total	Bonds	Commodities	Equities
+cvar_Gy_inst_last	SPY	TLT	GLD	HYG	EEM
+cvar_Gy_inst_max	SPY	TLT	GLD	HYG	EEM
+vstack_Gy_i	Bonds	Commodities	Equities
+vstacki_Gy	SPY	TLT	GLD	HYG	EEM
+var_Gy_c	Total	Bonds	Commodities	Equities
+cvar_Gy_c_last	Total	Bonds	Commodities	Equities
+cvar_Gy_c_max	Total	Bonds	Commodities	Equities
+cvar_Gy_c_avg	Total	Bonds	Commodities	Equities
+vstack_Gy_c	Bonds	Commodities	Equities
+var_Pf_i	Total	Bonds	Commodities	Equities
+ivar_Pf_i	SPY	TLT	GLD	HYG	EEM
+cvar_Pf_i_last	Total	Bonds	Commodities	Equities
+cvar_Pf_i_max	Total	Bonds	Commodities	Equities
+cvar_Pf_i_avg	Total	Bonds	Commodities	Equities
+cvar_Pf_inst_last	SPY	TLT	GLD	HYG	EEM
+cvar_Pf_inst_max	SPY	TLT	GLD	HYG	EEM
+vstack_Pf_i	Bonds	Commodities	Equities
+vstacki_Pf	SPY	TLT	GLD	HYG	EEM
+var_Pf_c	Total	Bonds	Commodities	Equities
+cvar_Pf_c_last	Total	Bonds	Commodities	Equities
+cvar_Pf_c_max	Total	Bonds	Commodities	Equities
+cvar_Pf_c_avg	Total	Bonds	Commodities	Equities
+vstack_Pf_c	Bonds	Commodities	Equities
+var_Py_i	Total	Bonds	Commodities	Equities
+ivar_Py_i	SPY	TLT	GLD	HYG	EEM
+cvar_Py_i_last	Total	Bonds	Commodities	Equities
+cvar_Py_i_max	Total	Bonds	Commodities	Equities
+cvar_Py_i_avg	Total	Bonds	Commodities	Equities
+cvar_Py_inst_last	SPY	TLT	GLD	HYG	EEM
+cvar_Py_inst_max	SPY	TLT	GLD	HYG	EEM
+vstack_Py_i	Bonds	Commodities	Equities
+vstacki_Py	SPY	TLT	GLD	HYG	EEM
+var_Py_c	Total	Bonds	Commodities	Equities
+cvar_Py_c_last	Total	Bonds	Commodities	Equities
+cvar_Py_c_max	Total	Bonds	Commodities	Equities
+cvar_Py_c_avg	Total	Bonds	Commodities	Equities
+vstack_Py_c	Bonds	Commodities	Equities
+var_Gsub_i	Total	Credit	EM equities	Gold	Treasuries	US equities
+var_Gsub_c	Total	Credit	EM equities	Gold	Treasuries	US equities
+bw_Gf	14Dec2016	11Sep2024	29May2015	02Sep2016	14Sep2020	10Feb2015	05Dec2017	03Dec2018	11Dec2015	27Jan2023	16Nov2023	09Nov2021	21Oct2024	12Oct2016	18Dec2019	19Jun2017	30Apr2018	11Oct2023	10Oct2022	26Mar2019
+bw_Gy	11Sep2024	04Oct2024	11Nov2024	27Dec2024	16Apr2024	15May2024	07Nov2024	15Aug2024	16Feb2024	20Jun2024	19Nov2024	04Sep2024	29Apr2024	04Apr2024	17Apr2024	29Mar2024	07Feb2024	13Aug2024	27Mar2024	21Oct2024
+bw_Pf	14Dec2016	11Sep2024	29May2015	02Sep2016	14Sep2020	19Jun2017	30Apr2018	11Oct2023	10Oct2022	26Mar2019
+contrib_Gf2	HYG	TLT	EEM	SPY
+contrib_Gy2	TLT	HYG	SPY	EEM
+contrib_Gf10	HYG	TLT	GLD	EEM	SPY
+contrib_Py1	TLT	EEM
+attr_turn_Pf	SPY	TLT	GLD	HYG	EEM
+attr_cost_Pf	SPY	TLT	GLD	HYG	EEM
+attr_turn_Py	SPY	TLT	GLD	HYG	EEM
+attr_cost_Py	SPY	TLT	GLD	HYG	EEM
+attr_turn_Gf	SPY	TLT	GLD	HYG	EEM
+attr_cost_Gf	SPY	TLT	GLD	HYG	EEM
+attr_turn_Gy	SPY	TLT	GLD	HYG	EEM
+attr_cost_Gy	SPY	TLT	GLD	HYG	EEM
+attr_turn_Cf	SPY	TLT	GLD	HYG	EEM
+attr_cost_Cf	SPY	TLT	GLD	HYG	EEM
+attr_turn_Cy	SPY	TLT	GLD	HYG	EEM
+attr_cost_Cy	SPY	TLT	GLD	HYG	EEM
+attr_vturn_Gf	SPY	TLT	GLD	HYG	EEM
+attr_vturn_Gy	SPY	TLT	GLD	HYG	EEM
+pvol_Gf	instrument weighted vol	strategy returns vol
+pvol_Gy	instrument weighted vol	strategy returns vol
+regime_rq_f	SPY	Portfolio	Bonds	Commodities	Equities
+regime_rq_f_labels	Normal	Bear	Bull	Bull	Bear	Normal	Normal	Normal	Normal	Bear	Normal	Normal	Normal	Bear	Normal	Bear	Normal	Normal	Normal	Normal	Normal	Bull	Normal	Normal	Normal	Normal	Normal	Bear	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Bear	Normal	Bull	Bear	Normal	Bear	Normal	Bull	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Bear	Bear	Bear	Normal	Normal	Bull	Normal	Bear	Bull	Bull	Bull	Bull	Normal	Bull	Bull	Normal	Normal	Bull	Normal	Normal	Bull	Normal	Bear	Normal	Bear	Normal	Bull	Bear	Normal	Normal	Normal	Bull	Normal	Normal	Normal	Normal	Bear	Bull	Normal	Normal	Normal	Bull	Normal	Bull	Normal	Normal	Normal	Bull	Normal	Normal	Normal	Normal	Normal	Normal	Normal	Bear	Bear	Bear
+regime_rq_f_order	Bear	Normal	Bull
+regime_vq_f	SPY	Portfolio	Bonds	Commodities	Equities
+regime_vq_f_labels	SPY vol=(15%, 16%]	SPY vol=(14%, 15%]	SPY vol=(14%, 15%]	SPY vol=(14%, 15%]	SPY vol<14%	SPY vol=(15%, 16%]	SPY vol>16%	SPY vol>16%	SPY vol=(14%, 15%]	SPY vol>16%	SPY vol<14%	SPY vol=(15%, 16%]	SPY vol=(14%, 15%]	SPY vol<14%	SPY vol=(15%, 16%]	SPY vol>16%	SPY vol>16%	SPY vol<14%	SPY vol<14%	SPY vol>16%	SPY vol>16%	SPY vol=(14%, 15%]	SPY vol=(14%, 15%]	SPY vol=(15%, 16%]	SPY vol=(15%, 16%]	SPY vol=(14%, 15%]	SPY vol=(15%, 16%]	SPY vol<14%	SPY vol=(14%, 15%]	SPY vol>16%	SPY vol=(15%, 16%]	SPY vol>16%	SPY vol=(15%, 16%]	SPY vol<14%	SPY vol<14%	SPY vol>16%	SPY vol=(14%, 15%]	SPY vol=(15%, 16%]	SPY vol<14%	SPY vol<14%
+regime_vq_f_order	SPY vol<14%	SPY vol=(14%, 15%]	SPY vol=(15%, 16%]	SPY vol>16%
+regime_rq_y	SPY	Portfolio
+regime_rq_y_labels	Normal	Bull	Normal	Normal	Normal	Bull	Normal	Normal	Normal	Normal	Bear	Bear
+regime_rq_y_order	Bear	Normal	Bull
+aw_PBfn_s	SPY	TLT	GLD	HYG	EEM
+aw_PBfn_b	SPY	TLT	GLD	HYG	EEM
+at_PBfn_s	SPY	TLT	GLD	HYG	EEM
+at_PBfn_b	SPY	TLT	GLD	HYG	EEM
+aw_PBfg_s	Equities	Bonds	Commodities
+aw_PBfg_b	Equities	Bonds	Commodities
+at_PBfg_s	Equities	Bonds	Commodities
+at_PBfg_b	Equities	Bonds	Commodities
+ediff_PBf	Bonds	Commodities	Equities
+etab_PBf_rows	Equities	Bonds	Commodities
+etab_PBf_cols	Portfolio	Benchmark60/40
+aw_PByn_s	SPY	TLT	GLD	HYG	EEM
+aw_PByn_b	SPY	TLT	GLD	HYG	EEM
+at_PByn_s	SPY	TLT	GLD	HYG	EEM
+at_PByn_b	SPY	TLT	GLD	HYG	EEM
+aw_PByg_s	Equities	Bonds	Commodities
+aw_PByg_b	Equities	Bonds	Commodities
+at_PByg_s	Equities	Bonds	Commodities
+at_PByg_b	Equities	Bonds	Commodities
+ediff_PBy	Bonds	Commodities	Equities
+etab_PBy_rows	Equities	Bonds	Commodities
+etab_PBy_cols	Portfolio	Benchmark60/40
+aw_GBfn_s	SPY	TLT	GLD	HYG	EEM
+aw_GBfn_b	SPY	TLT	GLD	HYG	EEM
+at_GBfn_s	SPY	TLT	GLD	HYG	EEM
+at_GBfn_b	SPY	TLT	GLD	HYG	EEM
+aw_GBfg_s	Equities	Bonds	Commodities
+aw_GBfg_b	Equities	Bonds	Commodities
+at_GBfg_s	Equities	Bonds	Commodities
+at_GBfg_b	Equities	Bonds	Commodities
+ediff_GBf	Bonds	Commodities	Equities
+etab_GBf_rows	Equities	Bonds	Commodities
+etab_GBf_cols	Portfolio	Benchmark60/40
+aw_GByn_s	SPY	TLT	GLD	HYG	EEM
+aw_GByn_b	SPY	TLT	GLD	HYG	EEM
+at_GByn_s	SPY	TLT	GLD	HYG	EEM
+at_GByn_b	SPY	TLT	GLD	HYG	EEM
+aw_GByg_s	Equities	Bonds	Commodities
+aw_GByg_b	Equities	Bonds	Commodities
+at_GByg_s	Equities	Bonds	Commodities
+at_GByg_b	Equities	Bonds	Commodities
+ediff_GBy	Bonds	Commodities	Equities
+etab_GBy_rows	Equities	Bonds	Commodities
+etab_GBy_cols	Portfolio	Benchmark60/40
+br_PBf_totals_rows	Bonds	Commodities	Equities	Total Sum
+br_PBf_totals_cols	Portfolio\nWeight Ave	Benchmark60/40\nWeight Ave	Portfolio\nReturn Total	Benchmark60/40\nReturn Total	Asset\nAllocation	Instrument\nSelection	Total\nActive
+br_PBf_active	Allocation Total	Selection Total
+br_PBf_alloc	Bonds	Commodities	Equities	Total Sum
+br_PBf_sel	Bonds	Commodities	Equities	Total Sum
+br_PBf_inter	Bonds	Commodities	Equities	Total Sum
+br_PBy_totals_rows	Bonds	Commodities	Equities	Total Sum
+br_PBy_totals_cols	Portfolio\nWeight Ave	Benchmark60/40\nWeight Ave	Portfolio\nReturn Total	Benchmark60/40\nReturn Total	Asset\nAllocation	Instrument\nSelection	Total\nActive
+br_PBy_active	Allocation Total	Selection Total
+br_PBy_alloc	Bonds	Commodities	Equities	Total Sum
+br_PBy_sel	Bonds	Commodities	Equities	Total Sum
+br_PBy_inter	Bonds	Commodities	Equities	Total Sum
+br_GBf_totals_rows	Credit	EM equities	Gold	Treasuries	US equities	Total Sum
+br_GBf_totals_cols	Portfolio\nWeight Ave	Benchmark60/40\nWeight Ave	Portfolio\nReturn Total	Benchmark60/40\nReturn Total	Asset\nAllocation	Instrument\nSelection	Interaction	Total\nActive
+br_GBf_active	Allocation Total	Selection Total	Interaction Total
+br_GBf_alloc	Credit	EM equities	Gold	Treasuries	US equities	Total Sum
+br_GBf_sel	Credit	EM equities	Gold	Treasuries	US equities	Total Sum
+br_GBf_inter	Credit	EM equities	Gold	Treasuries	US equities	Total Sum
+br_CBy_totals_rows	Bonds	Commodities	Equities	Total Sum
+br_CBy_totals_cols	PortfolioC\nWeight Ave	Benchmark60/40\nWeight Ave	PortfolioC\nReturn Sum	Benchmark60/40\nReturn Sum	Asset\nAllocation	Instrument\nSelection	Total\nActive
+br_CBy_active	Allocation Total	Selection Total
+br_CBy_alloc	Bonds	Commodities	Equities	Total Sum
+br_CBy_sel	Bonds	Commodities	Equities	Total Sum
+br_CBy_inter	Bonds	Commodities	Equities	Total Sum
+br_PBf_me_active	Allocation Total	Selection Total
+br_PBf_me_alloc	Bonds	Commodities	Equities	Total Sum
+brin_Cy_me_pnl	SPY	TLT	GLD	HYG	EEM
+brin_Cy_me_w	SPY	TLT	GLD	HYG	EEM
