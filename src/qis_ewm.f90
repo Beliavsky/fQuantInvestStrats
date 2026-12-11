@@ -40,7 +40,7 @@ public :: ewm_recursion, compute_ewm, compute_ewm_vol, compute_ewm_newey_west_vo
    compute_ewm_beta_alpha_forecast, compute_ewm_alpha_r2_given_prediction, &
    compute_ewm_sharpe, compute_ewm_sharpe_from_prices, compute_ewm_std1_norm, &
    ewm_vol_assymetric, compute_ewm_trend_slope, &
-   set_init_dim1, set_init_dim2, second_moment_init, to_decay, covar_update, &
+   set_init_dim1, set_init_dim2, second_moment_init, to_decay, covar_update, covar_update_xy, &
    covar_to_corr_vols, set_warmup_nans, rolling_quantile_lower, finite_or_nan, &
    to_finite_ratio, resolve_annualization_factor, log_returns
 
@@ -387,8 +387,10 @@ logical, intent(in) :: is_start_from_first_nonan, is_unit_vol_scaling
 integer, intent(in) :: nan_backfill
 real(dp) :: ewm(size(a, 1), size(a, 2))
 integer :: i, j
-real(dp) :: state, cur, l, l1
+real(dp) :: state, cur, l, l1, qnan
 logical :: started
+! finiteness tested inline (abs(v) <= huge(v) is false for NaN and infinities)
+qnan = nan()
 do j = 1, size(a, 2)
    l = lam(j)
    l1 = 1.0_dp - l
@@ -396,14 +398,14 @@ do j = 1, size(a, 2)
    started = .not. is_start_from_first_nonan
    do i = 1, size(a, 1)
       if (.not. started) then
-         if (.not. is_finite(a(i, j))) then
-            ewm(i, j) = nan()
+         if (.not. abs(a(i, j)) <= huge(cur)) then
+            ewm(i, j) = qnan
             cycle
          end if
          started = .true.
       end if
       cur = l*state + l1*a(i, j)
-      if (is_finite(cur)) then
+      if (abs(cur) <= huge(cur)) then
          state = cur
          ewm(i, j) = state
       else
@@ -415,7 +417,7 @@ do j = 1, size(a, 2)
             state = 0.0_dp
          end select
          if (nan_backfill == NAN_NAN_FILL) then
-            ewm(i, j) = nan()
+            ewm(i, j) = qnan
          else
             ewm(i, j) = state
          end if
@@ -594,6 +596,81 @@ case default
 end select
 end subroutine covar_update
 
+subroutine covar_update_xy(last_covar, x, y, ewm_lambda, nan_backfill, is_updated)
+! covar_update with product = outer(x, y), fused into one pass without temporaries (the same
+! arithmetic, element by element: (1 - lambda)*(x(i)*y(j)) + lambda*last); is_updated is
+! optional, callers that do not use it skip its stores
+real(dp), intent(inout) :: last_covar(:, :)
+real(dp), intent(in) :: x(:), y(:), ewm_lambda
+integer, intent(in) :: nan_backfill
+logical, intent(out), optional :: is_updated(:, :)
+real(dp) :: w, c, yj
+logical :: ok
+integer :: i, j
+w = 1.0_dp - ewm_lambda
+if (present(is_updated)) then
+   select case (nan_backfill)
+   case (NAN_FFILL)
+      do j = 1, size(y)
+         yj = y(j)
+         do i = 1, size(x)
+            c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+            ok = abs(c) <= huge(c)
+            is_updated(i, j) = ok
+            if (ok) last_covar(i, j) = c
+         end do
+      end do
+   case (NAN_DEFLATED_FFILL)
+      do j = 1, size(y)
+         yj = y(j)
+         do i = 1, size(x)
+            c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+            ok = abs(c) <= huge(c)
+            is_updated(i, j) = ok
+            last_covar(i, j) = merge(c, ewm_lambda*last_covar(i, j), ok)
+         end do
+      end do
+   case default
+      do j = 1, size(y)
+         yj = y(j)
+         do i = 1, size(x)
+            c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+            ok = abs(c) <= huge(c)
+            is_updated(i, j) = ok
+            last_covar(i, j) = merge(c, 0.0_dp, ok)
+         end do
+      end do
+   end select
+   return
+end if
+select case (nan_backfill)
+case (NAN_FFILL)
+   do j = 1, size(y)
+      yj = y(j)
+      do i = 1, size(x)
+         c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+         if (abs(c) <= huge(c)) last_covar(i, j) = c
+      end do
+   end do
+case (NAN_DEFLATED_FFILL)
+   do j = 1, size(y)
+      yj = y(j)
+      do i = 1, size(x)
+         c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+         last_covar(i, j) = merge(c, ewm_lambda*last_covar(i, j), abs(c) <= huge(c))
+      end do
+   end do
+case default
+   do j = 1, size(y)
+      yj = y(j)
+      do i = 1, size(x)
+         c = w*(x(i)*yj) + ewm_lambda*last_covar(i, j)
+         last_covar(i, j) = merge(c, 0.0_dp, abs(c) <= huge(c))
+      end do
+   end do
+end select
+end subroutine covar_update_xy
+
 subroutine covar_to_corr_vols(values, corr, vols, valid)
 ! npo._covar_to_corr_array: correlation, volatilities and validity of the variances
 real(dp), intent(in) :: values(:, :)
@@ -678,9 +755,9 @@ end if
 upd = .true.
 do i = 1, size(a, 1)
    if (present(b)) then
-      call covar_update(last, outer(a(i, :), b(i, :)), lam, nb, upd)
+      call covar_update_xy(last, a(i, :), b(i, :), lam, nb, upd)
    else
-      call covar_update(last, outer(a(i, :), a(i, :)), lam, nb, upd)
+      call covar_update_xy(last, a(i, :), a(i, :), lam, nb, upd)
    end if
 end do
 if (corr_flag) then
@@ -745,9 +822,15 @@ real(dp), intent(in), optional :: span, ewm_lambda, covar0(:, :)
 logical, intent(in), optional :: is_corr
 integer, intent(in), optional :: nan_backfill
 real(dp) :: output_covar(size(a, 1), size(a, 2), size(a, 2))
+! matrices are collected for blocks of nblk dates and written to output_covar(t, :, :) in
+! contiguous runs along t (writing one date's matrix at a time is stride-t, cache hostile)
+integer, parameter :: nblk = 32
 real(dp) :: lam, last(size(a, 2), size(a, 2)), c(size(a, 2), size(a, 2))
+real(dp), allocatable :: buf(:, :, :)
 logical :: upd(size(a, 2), size(a, 2)), corr_flag
-integer :: nb, i
+integer :: nb, i, i0, k, p, q, n
+n = size(a, 2)
+allocate (buf(nblk, n, n))
 lam = scalar_decay(span, ewm_lambda)
 nb = NAN_DEFLATED_FFILL
 if (present(nan_backfill)) nb = nan_backfill
@@ -758,15 +841,35 @@ if (present(covar0)) then
 else
    last = 0.0_dp
 end if
+i0 = 1
+k = 0
 do i = 1, size(a, 1)
-   call covar_update(last, outer(a(i, :), a(i, :)), lam, nb, upd)
+   if (nb == NAN_NAN_FILL) then
+      call covar_update_xy(last, a(i, :), a(i, :), lam, nb, upd)
+   else
+      call covar_update_xy(last, a(i, :), a(i, :), lam, nb)
+   end if
    if (corr_flag) then
       c = corr_of(last)
    else
       c = last
    end if
    if (nb == NAN_NAN_FILL) where (.not. upd) c = nan()
-   output_covar(i, :, :) = c
+   k = k + 1
+   do q = 1, n
+      do p = 1, n
+         buf(k, p, q) = c(p, q)
+      end do
+   end do
+   if (k == nblk .or. i == size(a, 1)) then
+      do q = 1, n
+         do p = 1, n
+            output_covar(i0:i0 + k - 1, p, q) = buf(1:k, p, q)
+         end do
+      end do
+      i0 = i + 1
+      k = 0
+   end if
 end do
 end function compute_ewm_covar_tensor
 
@@ -782,7 +885,7 @@ integer :: i
 lam = scalar_decay(span, ewm_lambda)
 last = 0.0_dp
 do i = 1, size(a, 1)
-   call covar_update(last, outer(a(i, :), a(i, :)), lam, NAN_DEFLATED_FFILL, upd)
+   call covar_update_xy(last, a(i, :), a(i, :), lam, NAN_DEFLATED_FFILL, upd)
    c = corr_of(last)
    output(i, :) = c(1, :)
 end do
@@ -800,7 +903,7 @@ integer :: i, p, q, pair
 lam = scalar_decay(span, ewm_lambda)
 last = 0.0_dp
 do i = 1, size(a, 1)
-   call covar_update(last, outer(a(i, :), a(i, :)), lam, NAN_DEFLATED_FFILL, upd)
+   call covar_update_xy(last, a(i, :), a(i, :), lam, NAN_DEFLATED_FFILL, upd)
    c = corr_of(last)
    pair = 0
    do p = 1, size(a, 2)
@@ -857,7 +960,7 @@ elsewhere
    a_norm = nan()
 end where
 do i = 1, size(a, 1)
-   call covar_update(last, outer(a_norm(i, :), a_norm(i, :)), lam, nb, upd)
+   call covar_update_xy(last, a_norm(i, :), a_norm(i, :), lam, nb, upd)
    if (corr_flag) then
       c = corr_of(last)
    else
@@ -929,8 +1032,8 @@ cxx = 0.0_dp
 cxy = 0.0_dp
 betas_ts = nan()
 do t = 1, size(x, 1)
-   call covar_update(cxy, outer(x(t, :), y(t, :)), lam, nb, uxy)
-   call covar_update(cxx, outer(x(t, :), x(t, :)), lam, nb, uxx)
+   call covar_update_xy(cxy, x(t, :), y(t, :), lam, nb, uxy)
+   call covar_update_xy(cxx, x(t, :), x(t, :), lam, nb, uxx)
    if (t - 1 > wp) then
       b = solve_betas(cxx, cxy, corr_x)
       if (nb == NAN_NAN_FILL) where (.not. uxy) b = nan()

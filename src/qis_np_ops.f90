@@ -34,25 +34,45 @@ contains
 
 ! ------------------------------------------------------------ reductions over 1-d data
 
+! The NaN-skipping reductions below are explicit loops with an inline NaN test (v /= v):
+! the same sequential summation order as the masked sum / count intrinsics they replace, so
+! the same results, without the logical mask temporaries and per-element calls.
+
 pure integer function count_finite(x)
 real(dp), intent(in) :: x(:)
-count_finite = count(is_finite(x))
+integer :: i
+count_finite = 0
+do i = 1, size(x)
+   if (abs(x(i)) <= huge(x(i))) count_finite = count_finite + 1
+end do
 end function count_finite
 
 pure real(dp) function nansum(x)
 real(dp), intent(in) :: x(:)
-nansum = sum(x, mask=.not. is_nan(x))
+integer :: i
+nansum = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) nansum = nansum + x(i)
+end do
 end function nansum
 
 pure real(dp) function nanmean(x)
 ! mean over non-NaN entries; NaN when there are none (numpy.nanmean)
 real(dp), intent(in) :: x(:)
-integer :: n
-n = count(.not. is_nan(x))
+integer :: n, i
+real(dp) :: sm
+n = 0
+sm = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) then
+      n = n + 1
+      sm = sm + x(i)
+   end if
+end do
 if (n == 0) then
    nanmean = nan()
 else
-   nanmean = sum(x, mask=.not. is_nan(x))/n
+   nanmean = sm/n
 end if
 end function nanmean
 
@@ -60,17 +80,28 @@ pure real(dp) function nanvar(x, ddof)
 ! variance over non-NaN entries with delta degrees of freedom ddof (default 0, as numpy)
 real(dp), intent(in) :: x(:)
 integer, intent(in), optional :: ddof
-integer :: n, dd
-real(dp) :: m
+integer :: n, dd, i
+real(dp) :: m, sm
 dd = 0
 if (present(ddof)) dd = ddof
-n = count(.not. is_nan(x))
+n = 0
+sm = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) then
+      n = n + 1
+      sm = sm + x(i)
+   end if
+end do
 if (n - dd <= 0) then
    nanvar = nan()
    return
 end if
-m = sum(x, mask=.not. is_nan(x))/n
-nanvar = sum((x - m)**2, mask=.not. is_nan(x))/(n - dd)
+m = sm/n
+sm = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) sm = sm + (x(i) - m)**2
+end do
+nanvar = sm/(n - dd)
 end function nanvar
 
 pure real(dp) function nanstd(x, ddof)
@@ -153,20 +184,40 @@ end function corr
 
 pure real(dp) function nanmin(x)
 real(dp), intent(in) :: x(:)
-if (count(.not. is_nan(x)) == 0) then
-   nanmin = nan()
-else
-   nanmin = minval(x, mask=.not. is_nan(x))
-end if
+integer :: i
+logical :: any_ok
+any_ok = .false.
+nanmin = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) then
+      if (.not. any_ok) then
+         nanmin = x(i)
+         any_ok = .true.
+      else if (x(i) < nanmin) then
+         nanmin = x(i)
+      end if
+   end if
+end do
+if (.not. any_ok) nanmin = nan()
 end function nanmin
 
 pure real(dp) function nanmax(x)
 real(dp), intent(in) :: x(:)
-if (count(.not. is_nan(x)) == 0) then
-   nanmax = nan()
-else
-   nanmax = maxval(x, mask=.not. is_nan(x))
-end if
+integer :: i
+logical :: any_ok
+any_ok = .false.
+nanmax = 0.0_dp
+do i = 1, size(x)
+   if (x(i) == x(i)) then
+      if (.not. any_ok) then
+         nanmax = x(i)
+         any_ok = .true.
+      else if (x(i) > nanmax) then
+         nanmax = x(i)
+      end if
+   end if
+end do
+if (.not. any_ok) nanmax = nan()
 end function nanmax
 
 pure function nanmean_cols(x) result(m)
@@ -290,18 +341,26 @@ pure function ffill_1d(x) result(y)
 real(dp), intent(in) :: x(:)
 real(dp) :: y(size(x))
 integer :: i
+! inline NaN test (v /= v is is_nan under IEEE arithmetic): this runs on whole panels
 y = x
 do i = 2, size(y)
-   if (is_nan(y(i))) y(i) = y(i - 1)
+   if (y(i) /= y(i)) y(i) = y(i - 1)
 end do
 end function ffill_1d
 
 pure function ffill_2d(x) result(y)
 real(dp), intent(in) :: x(:, :)
 real(dp) :: y(size(x, 1), size(x, 2))
-integer :: j
+real(dp) :: last
+integer :: i, j
 do j = 1, size(x, 2)
-   y(:, j) = ffill_1d(x(:, j))
+   if (size(x, 1) == 0) exit
+   last = x(1, j)
+   y(1, j) = last
+   do i = 2, size(x, 1)
+      if (x(i, j) == x(i, j)) last = x(i, j)
+      y(i, j) = last
+   end do
 end do
 end function ffill_2d
 

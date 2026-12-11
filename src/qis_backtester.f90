@@ -255,10 +255,11 @@ real(dp), intent(in), optional :: initial_nav, funding_rate(:), management_fee, 
 integer, intent(in), optional :: funding_rate_dates(:), instruments_carry_dates(:), &
    rebalancing_costs_dates(:)
 character(len=*), intent(in), optional :: ticker
-real(dp), allocatable :: funding_dt(:), fee_dt(:), carry_dt(:, :), costs(:, :), pf(:, :)
+real(dp), allocatable :: funding_dt(:), fee_dt(:), carry_dt(:, :), costs(:, :)
 real(dp), allocatable :: nav(:), units(:, :), ew(:, :), rc(:, :)
 integer, allocatable :: order(:)
 integer :: nt, n, j, i, k
+real(dp) :: p0, p1, v
 nt = size(dates)
 n = size(prices, 2)
 allocate (nav(nt), units(nt, n), ew(nt, n), rc(nt, n))
@@ -323,20 +324,29 @@ else
 end if
 if (present(ticker)) pd%ticker = ticker
 pd%dates = dates
-pd%nav = nav
-pd%units = units
-pd%weights = ew
 pd%prices = prices
-pd%realized_costs = rc
 pd%is_rebalancing = is_reb
-! instrument pnl: ffilled price change on lagged units over lagged nav
-pf = ffill(prices)
+! instrument pnl: ffilled price change on lagged units over lagged nav, column by column with
+! the forward fill done on the fly (the same values as on ffill(prices))
 allocate (pd%instrument_pnl(nt, n))
-pd%instrument_pnl(1, :) = 0.0_dp
-do i = 2, nt
-   pd%instrument_pnl(i, :) = (pf(i, :) - pf(i - 1, :))*units(i - 1, :)/nav(i - 1)
+do j = 1, n
+   if (nt == 0) exit
+   pd%instrument_pnl(1, j) = 0.0_dp
+   p0 = prices(1, j)
+   do i = 2, nt
+      p1 = prices(i, j)
+      if (p1 /= p1) p1 = p0
+      v = (p1 - p0)*units(i - 1, j)/nav(i - 1)
+      if (v /= v) v = 0.0_dp
+      pd%instrument_pnl(i, j) = v
+      p0 = p1
+   end do
 end do
-where (is_nan(pd%instrument_pnl)) pd%instrument_pnl = 0.0_dp
+! the kernel outputs are moved, not copied
+call move_alloc(nav, pd%nav)
+call move_alloc(units, pd%units)
+call move_alloc(ew, pd%weights)
+call move_alloc(rc, pd%realized_costs)
 end subroutine run_backtest
 
 subroutine validate_dates(dates)

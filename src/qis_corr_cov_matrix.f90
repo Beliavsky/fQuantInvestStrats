@@ -11,7 +11,7 @@ use qis_dates, only: generate_rebalancing_indicators, infer_annualisation_factor
 use qis_timeseries, only: tseries
 use qis_returns, only: to_returns
 use qis_ewm, only: compute_ewm, compute_ewm_covar_tensor, compute_ewm_covar_tensor_vol_norm_returns, &
-   compute_ewm_corr_pairs, compute_ewm_corr_top_row, set_init_dim2, INIT_ZERO, NAN_ZERO_FILL
+   compute_ewm_corr_pairs, compute_ewm_corr_top_row, set_init_dim2, INIT_ZERO, NAN_ZERO_FILL, covar_update_xy
 implicit none
 private
 
@@ -42,10 +42,14 @@ type(tseries) :: returns
 character(len=:), allocatable :: rfreq, bfreq
 real(dp) :: sp, lam, an_factor
 logical :: vol_norm, dm, ann
-real(dp), allocatable :: x(:, :), prior_mean(:, :), tensor(:, :, :), tnorm(:, :, :), vol(:, :)
+real(dp), allocatable :: x(:, :), prior_mean(:, :), tensor(:, :, :), tnorm(:, :, :), vol(:, :), &
+   last(:, :)
+logical, allocatable :: upd(:, :)
 integer, allocatable :: num_returns(:, :)
 logical, allocatable :: flags(:), available(:)
-integer :: t, n, i, j, k, nk, wp, sd, ed
+integer :: t, n, i, j, k, nk, wp, sd, ed, kb, q
+integer, parameter :: nblk = 32
+real(dp), allocatable :: buf(:, :, :)
 rfreq = 'W-WED'
 if (present(returns_freq)) rfreq = returns_freq
 bfreq = 'QE'
@@ -71,13 +75,10 @@ if (dm) then
 else
    x = returns%x
 end if
-allocate (tensor(t, n, n))
 if (vol_norm) then
-   allocate (tnorm(t, n, n), vol(t, n))
+   allocate (tensor(t, n, n), tnorm(t, n, n), vol(t, n))
    call compute_ewm_covar_tensor_vol_norm_returns(x, tensor, tnorm, vol, span=sp, &
       nan_backfill=NAN_ZERO_FILL)
-else
-   tensor = compute_ewm_covar_tensor(x, span=sp, nan_backfill=NAN_ZERO_FILL)
 end if
 ! assets are available once they have more than warmup_period returns
 allocate (num_returns(t, n))
@@ -103,19 +104,47 @@ do i = 1, t
    if (flags(i) .and. returns%dates(i) >= sd .and. returns%dates(i) <= ed) nk = nk + 1
 end do
 allocate (covar_dates(nk), covars(nk, n, n), available(n))
+! without vol normalisation the EWM covariance recursion (compute_ewm_covar_tensor with
+! NAN_ZERO_FILL, zero start) runs here and only the matrices at the selected dates are kept,
+! instead of materialising the (t, n, n) tensor
+if (.not. vol_norm) then
+   allocate (last(n, n), upd(n, n))
+   last = 0.0_dp
+   lam = 1.0_dp - 2.0_dp/(sp + 1.0_dp)
+end if
+! the matrices are collected for blocks of nblk selected dates and written to covars(k, :, :)
+! in contiguous runs along k (one date at a time is a stride-nk write of every entry)
+allocate (buf(nblk, n, n))
 k = 0
+kb = 0
 do i = 1, t
+   if (.not. vol_norm) call covar_update_xy(last, x(i, :), x(i, :), lam, NAN_ZERO_FILL)
    if (.not. (flags(i) .and. returns%dates(i) >= sd .and. returns%dates(i) <= ed)) cycle
    k = k + 1
+   kb = kb + 1
    covar_dates(k) = returns%dates(i)
    available = num_returns(i, :) > wp
    do j = 1, n
-      where (available .and. available(j))
-         covars(k, :, j) = an_factor*tensor(i, :, j)
-      elsewhere
-         covars(k, :, j) = nan()
-      end where
+      do q = 1, n
+         if (available(q) .and. available(j)) then
+            if (vol_norm) then
+               buf(kb, q, j) = an_factor*tensor(i, q, j)
+            else
+               buf(kb, q, j) = an_factor*last(q, j)
+            end if
+         else
+            buf(kb, q, j) = nan()
+         end if
+      end do
    end do
+   if (kb == nblk .or. k == nk) then
+      do j = 1, n
+         do q = 1, n
+            covars(k - kb + 1:k, q, j) = buf(1:kb, q, j)
+         end do
+      end do
+      kb = 0
+   end if
 end do
 end subroutine estimate_rolling_ewma_covar
 

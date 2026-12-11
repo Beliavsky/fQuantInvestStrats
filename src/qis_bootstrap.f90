@@ -471,7 +471,8 @@ logical, intent(in), optional :: is_log_returns, init_to_end
 integer, intent(in), optional :: bootstrapped_indices(:, :)
 real(dp), allocatable :: bootstrap_sample(:, :, :)
 real(dp), allocatable :: returns(:, :), init_value(:)
-integer :: bs, s
+integer :: bs, s, j, bt
+integer, allocatable :: idx(:, :)
 logical :: lg, ite
 bs = 20
 if (present(block_size)) bs = block_size
@@ -480,13 +481,60 @@ if (present(is_log_returns)) lg = is_log_returns
 if (present(init_to_end)) ite = init_to_end
 returns = to_returns_arr(ffill(prices), is_log_returns=lg)
 returns = returns(2:, :)
-bootstrap_sample = bootstrap_data(returns, bootstrap_type, num_samples, index_length, bs, &
-   min_block_size, seed, bootstrapped_indices)
+! the indices of bootstrap_data, then its row gather fused with returns_to_nav_np: each path
+! column is compounded in place in one pass (the same arithmetic as gathering the returns
+! and calling returns_to_nav_np on every sample, without the intermediate copies)
+if (present(bootstrapped_indices)) then
+   call check_indices(bootstrapped_indices, size(returns, 1), 'data')
+   idx = bootstrapped_indices
+else
+   bt = BT_STATIONARY
+   if (present(bootstrap_type)) bt = bootstrap_type
+   idx = generate_bootstrapped_indices(size(returns, 1), bt, num_samples, index_length, &
+      bs, min_block_size, seed)
+end if
 init_value = get_price_anchor(prices, ite)
-do s = 1, size(bootstrap_sample, 3)
-   bootstrap_sample(:, :, s) = returns_to_nav_np(bootstrap_sample(:, :, s), init_value, lg)
+allocate (bootstrap_sample(size(idx, 1), size(returns, 2), size(idx, 2)))
+do s = 1, size(idx, 2)
+   do j = 1, size(returns, 2)
+      call compound_path(returns(:, j), idx(:, s), init_value(min(j, size(init_value))), lg, &
+         bootstrap_sample(:, j, s))
+   end do
 end do
 end function bootstrap_price_data
+
+subroutine compound_path(r, idx, init_value, lg, nav)
+! one column of returns_to_nav_np applied to the resampled returns r(idx): expm1 of log
+! returns, missing returns add no growth, NaN outside the first .. last observed return, and
+! the path scaled so that its first non-NaN value is init_value
+real(dp), intent(in) :: r(:), init_value
+integer, intent(in) :: idx(:)
+logical, intent(in) :: lg
+real(dp), intent(out) :: nav(:)
+real(dp) :: acc, v, scale, qnan
+integer :: i, i0, i1
+acc = 1.0_dp
+i0 = 0; i1 = 0
+do i = 1, size(idx)
+   v = r(idx(i))
+   if (v == v) then
+      if (lg) v = expm1(v)
+      acc = acc*(1.0_dp + v)
+      if (i0 == 0) i0 = i
+      i1 = i
+   end if
+   nav(i) = acc
+end do
+qnan = nan()
+if (i0 == 0) then
+   nav = qnan
+   return
+end if
+nav(1:i0 - 1) = qnan
+nav(i1 + 1:) = qnan
+scale = init_value/nav(i0)
+nav(i0:i1) = nav(i0:i1)*scale
+end subroutine compound_path
 
 subroutine bootstrap_price_fundamental_data(prices, fundamentals, bootstrap_prices, &
    bootstrap_fundamentals, bootstrap_type, num_samples, index_length, block_size, &

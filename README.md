@@ -119,8 +119,8 @@ To regenerate the reference data (needs Python with the qis dependencies):
 (`python/bench_qis.py`) and in this translation (`bench/bench.f90`, built with
 `-O3 -march=native`) on the same data, checks that both computed the same results, and writes
 [BENCHMARKS.md](BENCHMARKS.md). On an Intel i3-8350K (one thread on both sides) the Fortran code
-is faster in every case: 4-35x on the 2608 x 5 test data, where pandas overhead dominates the
-Python times, and 1.2-5x on a 10000 x 100 panel, where Python spends more of its time in numpy
+is faster in every case: 9-250x on the 2608 x 5 test data, where pandas overhead dominates the
+Python times, and 3-18x on a 10000 x 100 panel, where Python spends more of its time in numpy
 and numba-compiled code. Fortran also has no warm-up cost, while the first call of a
 numba-accelerated qis function in a Python session compiles it (up to 8 s for the EWM covariance
 tensor).

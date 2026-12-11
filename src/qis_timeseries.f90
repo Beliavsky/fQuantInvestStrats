@@ -279,14 +279,21 @@ function reindex_ffill(dates, x, new_dates) result(y)
 integer, intent(in) :: dates(:), new_dates(:)
 real(dp), intent(in) :: x(:, :)
 real(dp) :: y(size(new_dates), size(x, 2))
-integer :: i, k
+integer :: i, j, kidx(size(new_dates))
+real(dp) :: qnan
+! source rows first, then a column-by-column copy (contiguous in column-major storage)
 do i = 1, size(new_dates)
-   k = searchsorted_right(dates, new_dates(i))
-   if (k >= 1) then
-      y(i, :) = x(k, :)
-   else
-      y(i, :) = nan()
-   end if
+   kidx(i) = searchsorted_right(dates, new_dates(i))
+end do
+qnan = nan()
+do j = 1, size(x, 2)
+   do i = 1, size(new_dates)
+      if (kidx(i) >= 1) then
+         y(i, j) = x(kidx(i), j)
+      else
+         y(i, j) = qnan
+      end if
+   end do
 end do
 end function reindex_ffill
 

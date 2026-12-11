@@ -2834,6 +2834,9 @@ integer :: col, k
 character(len=:), allocatable :: heading, subtitle, title, footer, alpha_start, history_note
 real(dp) :: x, y, w, h
 logical :: assisted, proxy
+! the views of the current column; a typed variable rather than associating with the function
+! result, whose type gfortran can mis-infer because merge_views is defined later in the module
+type(inference_views_t) :: views
 character(len=*), parameter :: lf = achar(10)
 assisted = .false.; if (present(coverage_enabled)) assisted = coverage_enabled
 proxy = .false.
@@ -2845,7 +2848,8 @@ end if
 call report_add_page(r, strategy_name//lf//pick(paired, 'Incremental performance', &
    'Performance confidence and stability'), 13, 2)
 do col = 1, 2
-   associate (v => merge_views(inf, col))
+   views = merge_views(inf, col)
+   associate (v => views)
       if (col == 1) then
          heading = pick(paired, 'Paired Sharpe difference', 'Sharpe diagnosis')
          subtitle = pick(paired, 'Difference in arithmetic Sharpe', 'Arithmetic Sharpe')

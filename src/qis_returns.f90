@@ -16,7 +16,7 @@ use qis_np_ops, only: ffill, first_nonnan_index, last_nonnan_index, first_nonnan
 use qis_timeseries, only: tseries, df_asfreq, reindex_ffill, ts_new
 implicit none
 private
-public :: RT_RELATIVE, RT_LOG, RT_DIFFERENCE, RT_LEVEL, RT_LEVEL0, returns_dict_t, &
+public :: RT_RELATIVE, RT_LOG, RT_DIFFERENCE, RT_LEVEL, RT_LEVEL0, returns_dict_t, returns_col, &
    compute_num_days, compute_num_years, prices_at_freq, to_returns, to_returns_arr, &
    to_zero_first_nonnan_returns, returns_to_nav, returns_to_nav_ts, log_returns_to_nav, &
    compute_total_return, compute_pa_return, compute_returns_dict, multiply_df_by_dt, &
@@ -87,48 +87,89 @@ real(dp), intent(in) :: prices(:, :)
 integer, intent(in), optional :: return_type
 logical, intent(in), optional :: is_log_returns, is_first_zero
 real(dp) :: r(size(prices, 1), size(prices, 2))
-integer :: rt, i, j
-logical :: fin0, fin1
-rt = RT_RELATIVE
-if (present(return_type)) rt = return_type
-if (present(is_log_returns)) then
-   if (is_log_returns) rt = RT_LOG
-end if
-r = nan()
+integer :: j
 do j = 1, size(prices, 2)
-   do i = 1, size(prices, 1)
-      fin1 = is_finite(prices(i, j))
-      if (i > 1) then
-         fin0 = is_finite(prices(i - 1, j))
-      else
-         fin0 = .false.
-      end if
-      select case (rt)
-      case (RT_LOG)
-         if (fin0 .and. fin1) then
-            if (prices(i, j) > 0.0_dp .and. prices(i - 1, j) > 0.0_dp) &
-               r(i, j) = log(prices(i, j)) - log(prices(i - 1, j))
-         end if
-      case (RT_RELATIVE)
-         if (fin0 .and. fin1) then
-            if (prices(i, j) > 0.0_dp .and. prices(i - 1, j) > 0.0_dp) &
-               r(i, j) = prices(i, j)/prices(i - 1, j) - 1.0_dp
-         end if
-      case (RT_DIFFERENCE)
-         if (fin0 .and. fin1) r(i, j) = prices(i, j) - prices(i - 1, j)
-      case (RT_LEVEL)
-         if (fin1) r(i, j) = prices(i, j)
-      case (RT_LEVEL0)
-         if (fin0) r(i, j) = prices(i - 1, j)
-      case default
-         call qis_error("to_returns: unknown return_type")
-      end select
-   end do
+   call returns_col(prices(:, j), r(:, j), resolve_return_type(return_type, is_log_returns), .false.)
 end do
 if (present(is_first_zero)) then
    if (is_first_zero) r = to_zero_first_nonnan_returns(r, 0)
 end if
 end function to_returns_arr
+
+integer function resolve_return_type(return_type, is_log_returns) result(rt)
+integer, intent(in), optional :: return_type
+logical, intent(in), optional :: is_log_returns
+rt = RT_RELATIVE
+if (present(return_type)) rt = return_type
+if (present(is_log_returns)) then
+   if (is_log_returns) rt = RT_LOG
+end if
+if (all(rt /= [RT_LOG, RT_RELATIVE, RT_DIFFERENCE, RT_LEVEL, RT_LEVEL0])) &
+   call qis_error("to_returns: unknown return_type")
+end function resolve_return_type
+
+subroutine returns_col(x, r, rt, fill)
+! returns of one price column (to_returns_arr), optionally of its forward-filled values
+! (fill = ffill applied first, done on the fly); finiteness is tested inline (abs(v) <= huge
+! is false for NaN and infinities) and the return type is selected outside the loops
+real(dp), intent(in) :: x(:)
+real(dp), intent(out) :: r(:)
+integer, intent(in) :: rt
+logical, intent(in) :: fill
+real(dp) :: p0, p1, qnan, l0, l1
+logical :: have_l0, ok
+integer :: i, nt
+nt = size(x)
+qnan = nan()
+if (nt == 0) return
+p0 = x(1)
+select case (rt)
+case (RT_LEVEL)
+   r(1) = merge(p0, qnan, abs(p0) <= huge(p0))
+case default
+   r(1) = qnan
+end select
+if (rt == RT_LOG) then
+   ! log(p1) is carried over as the next log(p0): one log per observation (the same values as
+   ! log(p1) - log(p0), which is the costly part of log returns)
+   have_l0 = .false.
+   do i = 2, nt
+      p1 = x(i)
+      if (fill .and. p1 /= p1) p1 = p0
+      r(i) = qnan
+      ok = .false.
+      if (abs(p0) <= huge(p0) .and. abs(p1) <= huge(p1)) ok = p1 > 0.0_dp .and. p0 > 0.0_dp
+      if (ok) then
+         if (.not. have_l0) l0 = log(p0)
+         l1 = log(p1)
+         r(i) = l1 - l0
+         l0 = l1
+      end if
+      have_l0 = ok
+      p0 = p1
+   end do
+   return
+end if
+do i = 2, nt
+   p1 = x(i)
+   if (fill .and. p1 /= p1) p1 = p0
+   select case (rt)
+   case (RT_RELATIVE)
+      r(i) = qnan
+      if (abs(p0) <= huge(p0) .and. abs(p1) <= huge(p1)) then
+         if (p1 > 0.0_dp .and. p0 > 0.0_dp) r(i) = p1/p0 - 1.0_dp
+      end if
+   case (RT_DIFFERENCE)
+      r(i) = qnan
+      if (abs(p0) <= huge(p0) .and. abs(p1) <= huge(p1)) r(i) = p1 - p0
+   case (RT_LEVEL)
+      r(i) = merge(p1, qnan, abs(p1) <= huge(p1))
+   case (RT_LEVEL0)
+      r(i) = merge(p0, qnan, abs(p0) <= huge(p0))
+   end select
+   p0 = p1
+end do
+end subroutine returns_col
 
 function to_returns(prices, return_type, is_log_returns, freq, include_start_date, &
    include_end_date, ffill_nans, drop_first, is_first_zero) result(out)
@@ -139,11 +180,28 @@ logical, intent(in), optional :: is_log_returns, include_start_date, include_end
    ffill_nans, drop_first, is_first_zero
 character(len=*), intent(in), optional :: freq
 type(tseries) :: out, p
-logical :: zero_first, drop
-p = prices_at_freq(prices, freq, include_start_date, include_end_date, ffill_nans)
-out%names = p%names
-out%dates = p%dates
-out%x = to_returns_arr(p%x, return_type, is_log_returns)
+logical :: zero_first, drop, resample, do_fill
+integer :: rt, j
+resample = .false.
+if (present(freq)) resample = len_trim(freq) > 0
+if (resample) then
+   p = prices_at_freq(prices, freq, include_start_date, include_end_date, ffill_nans)
+   out%names = p%names
+   out%dates = p%dates
+   out%x = to_returns_arr(p%x, return_type, is_log_returns)
+else
+   ! no resampling: forward fill (prices_at_freq) and returns in one pass per column, written
+   ! directly into the result
+   do_fill = .true.
+   if (present(ffill_nans)) do_fill = ffill_nans
+   rt = resolve_return_type(return_type, is_log_returns)
+   out%names = prices%names
+   out%dates = prices%dates
+   allocate (out%x(size(prices%x, 1), size(prices%x, 2)))
+   do j = 1, size(prices%x, 2)
+      call returns_col(prices%x(:, j), out%x(:, j), rt, do_fill)
+   end do
+end if
 zero_first = .false.; drop = .false.
 if (present(is_first_zero)) zero_first = is_first_zero
 if (present(drop_first)) drop = drop_first

@@ -578,8 +578,9 @@ end if
 ! business days: all weekdays, consecutive in the business calendar
 ok = all(weekday(dates) < 5)
 if (ok) then
+   ! consecutive business days: the next one is +3 days after a Friday (weekday 4), else +1
    do i = 1, n - 1
-      if (next_on_offset(dates(i), parse_freq('B')) /= dates(i + 1)) then
+      if (dates(i) + merge(3, 1, weekday(dates(i)) == 4) /= dates(i + 1)) then
          ok = .false.
          exit
       end if

@@ -11,7 +11,7 @@ use qis_np_ops, only: nanmean, nanstd, nanmin, nanmax, ffill, nanquantile, nanme
 use qis_stats, only: skew, kurtosis, t_pvalue_two_sided
 use qis_timeseries, only: tseries, df_asfreq
 use qis_returns, only: RT_RELATIVE, RT_LOG, returns_dict_t, compute_returns_dict, &
-   prices_at_freq, to_returns_arr, compute_excess_returns
+   prices_at_freq, to_returns_arr, compute_excess_returns, returns_col
 implicit none
 private
 public :: perf_params_t, perf_params, perf_table_t, compute_performance_table, &
@@ -434,15 +434,21 @@ end function compute_performance_table
 
 function compute_risk_table(prices, params) result(t)
 ! compute_risk_table: volatility, downside vol, arithmetic Sharpe family, drawdowns,
-! best / worst returns, skewness and kurtosis per asset
+! best / worst returns, skewness and kurtosis per asset.
+! The return panels keep their (NaN) first row instead of dropping it (every statistic below
+! ignores missing values, so the results are those of the dropped panels), and a panel or
+! sampled series equal to another one is shared through a pointer rather than recomputed or
+! copied: large temporaries dominate the cost on long daily panels.
 type(tseries), intent(in) :: prices
 type(perf_params_t), intent(in) :: params
 type(perf_table_t) :: t
-type(tseries) :: s_vol, s_dd, s_skew
-real(dp), allocatable :: r_vol(:, :), r_skew(:, :), r_arith(:, :), r_ex(:, :), path(:), &
-   pr(:), neg(:), col(:)
+type(tseries), target :: s_vol, s_dd_own, s_skew_own
+type(tseries), pointer :: s_dd, s_skew
+real(dp), allocatable, target :: r_vol(:, :), r_skew_own(:, :), r_arith_own(:, :), r_ex_own(:, :)
+real(dp), pointer :: r_skew(:, :), r_arith(:, :), r_ex(:, :)
+real(dp), allocatable :: path(:), pr(:), neg(:), col(:)
 integer, allocatable :: pdates(:)
-real(dp) :: af, vol_dt, vol, mdd, cdd
+real(dp) :: af, vol_dt, vol, mdd, cdd, m_arith, m_ex
 integer :: j, n, n_obs, i
 n = size(prices%x, 2)
 allocate (t%assets(n), t%values(n, N_PERF_STATS), t%start_date(n), t%end_date(n))
@@ -451,26 +457,39 @@ t%values = nan()
 t%start_date = 0; t%end_date = 0
 s_vol = prices_at_freq_with_terminal_support(prices, params%freq_vol)
 if (params%freq_drawdown == params%freq_vol) then
-   s_dd = s_vol
+   s_dd => s_vol
 else
-   s_dd = prices_at_freq_with_terminal_support(prices, params%freq_drawdown)
+   s_dd_own = prices_at_freq_with_terminal_support(prices, params%freq_drawdown)
+   s_dd => s_dd_own
 end if
 if (params%freq_skewness == params%freq_vol) then
-   s_skew = s_vol
+   s_skew => s_vol
 else
-   s_skew = prices_at_freq_with_terminal_support(prices, params%freq_skewness)
+   s_skew_own = prices_at_freq_with_terminal_support(prices, params%freq_skewness)
+   s_skew => s_skew_own
 end if
 af = infer_annualisation_factor(s_vol%dates)
 vol_dt = sqrt(af)
-r_vol = drop_first(to_returns_arr(s_vol%x, params%return_type))
-r_skew = drop_first(to_returns_arr(s_skew%x, params%return_type))
-r_arith = drop_first(to_returns_arr(s_vol%x, RT_RELATIVE))
-if (params%has_rates) then
-   r_ex = to_returns_arr(s_vol%x, RT_RELATIVE)
-   r_ex(1, :) = nan()
-   r_ex = drop_first(compute_excess_returns(s_vol%dates, r_ex, params%rate_dates, params%rates))
+call returns_nan_first(s_vol%x, params%return_type, r_vol)
+if (params%freq_skewness == params%freq_vol) then
+   r_skew => r_vol
 else
-   r_ex = r_arith
+   call returns_nan_first(s_skew%x, params%return_type, r_skew_own)
+   r_skew => r_skew_own
+end if
+if (params%return_type == RT_RELATIVE) then
+   r_arith => r_vol
+else
+   call returns_nan_first(s_vol%x, RT_RELATIVE, r_arith_own)
+   r_arith => r_arith_own
+end if
+if (params%has_rates) then
+   call returns_nan_first(s_vol%x, RT_RELATIVE, r_ex_own)
+   r_ex_own = compute_excess_returns(s_vol%dates, r_ex_own, params%rate_dates, params%rates)
+   r_ex_own(1, :) = nan()
+   r_ex => r_ex_own
+else
+   r_ex => r_arith
 end if
 do j = 1, n
    n_obs = count(.not. is_nan(s_vol%x(:, j)))
@@ -487,12 +506,14 @@ do j = 1, n
    if (size(neg) >= 2) t%values(j, PS_DOWNSIDE_VOL) = vol_dt*sqrt(sum((neg - sum(neg)/size(neg))**2) &
       /(size(neg) - 1))
    t%values(j, PS_AVG_LOG_RETURN) = nanmean(r_vol(:, j))
-   t%values(j, PS_AVG_ARITH_RETURN) = nanmean(r_arith(:, j))
-   t%values(j, PS_AN_ARITH_RETURN) = af*nanmean(r_arith(:, j))
-   t%values(j, PS_SHARPE_ARITH) = vol_dt*nanmean(r_arith(:, j))/nanstd(r_arith(:, j), 1)
-   t%values(j, PS_AVG_ARITH_EXCESS_RETURN) = nanmean(r_ex(:, j))
-   t%values(j, PS_AN_ARITH_EXCESS_RETURN) = af*nanmean(r_ex(:, j))
-   t%values(j, PS_SHARPE_ARITH_EXCESS) = vol_dt*nanmean(r_ex(:, j))/nanstd(r_ex(:, j), 1)
+   m_arith = nanmean(r_arith(:, j))
+   t%values(j, PS_AVG_ARITH_RETURN) = m_arith
+   t%values(j, PS_AN_ARITH_RETURN) = af*m_arith
+   t%values(j, PS_SHARPE_ARITH) = vol_dt*m_arith/nanstd(r_arith(:, j), 1)
+   m_ex = nanmean(r_ex(:, j))
+   t%values(j, PS_AVG_ARITH_EXCESS_RETURN) = m_ex
+   t%values(j, PS_AN_ARITH_EXCESS_RETURN) = af*m_ex
+   t%values(j, PS_SHARPE_ARITH_EXCESS) = vol_dt*m_ex/nanstd(r_ex(:, j), 1)
    call drawdown_path(prices, s_dd, j, pdates, path)
    if (size(path) > 0) then
       call compute_max_current_drawdown(path, mdd, cdd)
@@ -510,11 +531,19 @@ do j = 1, n
    if (size(col) > 3) t%values(j, PS_KURTOSIS) = kurtosis(col, bias=.false.)
 end do
 contains
-function drop_first(a) result(b)
-   real(dp), intent(in) :: a(:, :)
-   real(dp), allocatable :: b(:, :)
-   b = a(2:, :)
-end function drop_first
+subroutine returns_nan_first(px, rt, r)
+   ! returns of px at type rt with the first row missing (the dropped row of qis)
+   real(dp), intent(in) :: px(:, :)
+   integer, intent(in) :: rt
+   real(dp), allocatable, intent(inout) :: r(:, :)
+   integer :: k
+   if (allocated(r)) deallocate (r)
+   allocate (r(size(px, 1), size(px, 2)))
+   do k = 1, size(px, 2)
+      call returns_col(px(:, k), r(:, k), rt, .false.)
+   end do
+   if (size(r, 1) > 0) r(1, :) = nan()
+end subroutine returns_nan_first
 end function compute_risk_table
 
 function compute_ra_perf_table(prices, params) result(t)

@@ -10,29 +10,29 @@ Data sets: **S** = `data/prices.csv` (2608 business days x 5 ETFs, with missing 
 
 | set | t x n | function | Python ms | Fortran ms | speedup | Python 1st call ms | check |
 |---|---|---|---:|---:|---:|---:|:---:|
-| S | 2608 x 5 | `to_returns` | 4.68 | 0.367 | 12.8x | 4.61 | ok |
-| S | 2608 x 5 | `compute_ewm span=30` | 4 | 0.158 | 25.4x | 211 | ok |
-| S | 2608 x 5 | `compute_ewm_vol` | 4.04 | 0.228 | 17.7x | 13 | ok |
-| S | 2608 x 5 | `compute_ewm_covar_tensor` | 3.51 | 1.09 | 3.2x | 8327 | ok |
-| S | 2608 x 5 | `compute_ra_perf_table` | 52.3 | 8.7 | 6.0x | 55.9 | ok |
-| S | 2608 x 5 | `backtest_model_portfolio QE` | 7.48 | 0.488 | 15.3x | 5242 | ok |
-| S | 2608 x 5 | `estimate_rolling_ewma_covar ME` | 50.5 | 1.44 | 34.9x | 2996 | ok |
-| S | 2608 x 5 | `bootstrap_price_data 20 paths` | 9.85 | 2.24 | 4.4x | 829 | ok |
-| M | 5000 x 25 | `to_returns` | 18.6 | 3.07 | 6.1x | 18.4 | ok |
-| M | 5000 x 25 | `compute_ewm span=30` | 9.27 | 1.46 | 6.4x | 9.58 | ok |
-| M | 5000 x 25 | `compute_ewm_vol` | 9.51 | 1.8 | 5.3x | 10.3 | ok |
-| M | 5000 x 25 | `compute_ewm_covar_tensor` | 42.3 | 25.9 | 1.6x | 41.2 | ok |
-| M | 5000 x 25 | `compute_ra_perf_table` | 188 | 32.9 | 5.7x | 186 | ok |
-| M | 5000 x 25 | `backtest_model_portfolio QE` | 16 | 4.48 | 3.6x | 15.8 | ok |
-| M | 5000 x 25 | `estimate_rolling_ewma_covar ME` | 111 | 9.7 | 11.5x | 179 | ok |
-| M | 5000 x 25 | `bootstrap_price_data 20 paths` | 54.2 | 23.9 | 2.3x | 48.8 | ok |
-| L | 10000 x 100 | `to_returns` | 87.7 | 17.4 | 5.0x | 86.9 | ok |
-| L | 10000 x 100 | `compute_ewm span=30` | 44.2 | 8.35 | 5.3x | 44.9 | ok |
-| L | 10000 x 100 | `compute_ewm_vol` | 50.5 | 14 | 3.6x | 49.8 | ok |
-| L | 10000 x 100 | `compute_ra_perf_table` | 820 | 193 | 4.3x | 824 | ok |
-| L | 10000 x 100 | `backtest_model_portfolio QE` | 86.2 | 41.3 | 2.1x | 81.3 | ok |
-| L | 10000 x 100 | `estimate_rolling_ewma_covar ME` | 443 | 376 | 1.2x | 430 | ok |
-| L | 10000 x 100 | `bootstrap_price_data 20 paths` | 559 | 275 | 2.0x | 576 | ok |
+| S | 2608 x 5 | `to_returns` | 4.68 | 0.093 | 50.3x | 4.61 | ok |
+| S | 2608 x 5 | `compute_ewm span=30` | 4 | 0.154 | 26.0x | 211 | ok |
+| S | 2608 x 5 | `compute_ewm_vol` | 4.04 | 0.191 | 21.2x | 13 | ok |
+| S | 2608 x 5 | `compute_ewm_covar_tensor` | 3.51 | 0.252 | 13.9x | 8327 | ok |
+| S | 2608 x 5 | `compute_ra_perf_table` | 52.3 | 1.74 | 30.1x | 55.9 | ok |
+| S | 2608 x 5 | `backtest_model_portfolio QE` | 7.48 | 0.433 | 17.3x | 5242 | ok |
+| S | 2608 x 5 | `estimate_rolling_ewma_covar ME` | 50.5 | 0.201 | 251.5x | 2996 | ok |
+| S | 2608 x 5 | `bootstrap_price_data 20 paths` | 9.85 | 1.07 | 9.2x | 829 | ok |
+| M | 5000 x 25 | `to_returns` | 18.6 | 0.412 | 45.2x | 18.4 | ok |
+| M | 5000 x 25 | `compute_ewm span=30` | 9.27 | 1.44 | 6.4x | 9.58 | ok |
+| M | 5000 x 25 | `compute_ewm_vol` | 9.51 | 1.72 | 5.5x | 10.3 | ok |
+| M | 5000 x 25 | `compute_ewm_covar_tensor` | 42.3 | 13.5 | 3.1x | 41.2 | ok |
+| M | 5000 x 25 | `compute_ra_perf_table` | 188 | 12.5 | 15.1x | 186 | ok |
+| M | 5000 x 25 | `backtest_model_portfolio QE` | 16 | 3.64 | 4.4x | 15.8 | ok |
+| M | 5000 x 25 | `estimate_rolling_ewma_covar ME` | 111 | 2.14 | 52.0x | 179 | ok |
+| M | 5000 x 25 | `bootstrap_price_data 20 paths` | 54.2 | 11.6 | 4.7x | 48.8 | ok |
+| L | 10000 x 100 | `to_returns` | 87.7 | 4.84 | 18.1x | 86.9 | ok |
+| L | 10000 x 100 | `compute_ewm span=30` | 44.2 | 8.64 | 5.1x | 44.9 | ok |
+| L | 10000 x 100 | `compute_ewm_vol` | 50.5 | 14.4 | 3.5x | 49.8 | ok |
+| L | 10000 x 100 | `compute_ra_perf_table` | 820 | 100 | 8.2x | 824 | ok |
+| L | 10000 x 100 | `backtest_model_portfolio QE` | 86.2 | 26.9 | 3.2x | 81.3 | ok |
+| L | 10000 x 100 | `estimate_rolling_ewma_covar ME` | 443 | 60.7 | 7.3x | 430 | ok |
+| L | 10000 x 100 | `bootstrap_price_data 20 paths` | 559 | 117 | 4.8x | 576 | ok |
 
 Notes:
 
